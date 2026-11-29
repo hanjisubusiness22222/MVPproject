@@ -376,25 +376,20 @@
                 </div>
                 <div>
                   <span class="text-stone-500 font-bold block text-[10px]">새학기 한마디</span>
-                  <span id="card-motto" class="font-hand text-xs text-stone-700 line-clamp-1">꺾이지 않는 텐션으로 완독!</span>
+                  <div id="card-motto" class="font-hwp-body font-bold text-xs text-stone-900 leading-snug break-words mt-0.5">꺾이지 않는 텐션으로 완독!</div>
                 </div>
               </div>
             </div>
 
-            <!-- 아바타 파츠 조합 요약 태그 -->
-            <div id="avatar-recipe-text" class="mt-2.5 bg-stone-100 border border-stone-300 rounded-lg px-2.5 py-1 text-[10px] font-hand text-stone-700 truncate">
-              ✏️ 코디 노트: 아직 촬영 전입니다.
-            </div>
-
             <!-- 하단 직인 날인 -->
-            <div class="mt-3 pt-2 border-t border-stone-800 flex justify-between items-center">
-              <div class="text-[10px] font-hwp-body text-stone-600">
+            <div class="mt-3 pt-2 border-t border-stone-800 flex justify-between items-center gap-2">
+              <div class="text-[10px] font-hwp-body text-stone-700 leading-snug">
                 개학일: <b>2026. 12. 19. (토)</b><br>
-                위 사람은 본교 어른이임을 증명함.
+                위 사람은 본교 어른이임을 증명
               </div>
-              <div class="flex items-center gap-1.5">
-                <span class="font-hwp-body font-bold text-xs text-stone-900">플래닛독서학교장</span>
-                <div class="stamp-seal w-9 h-9 text-[9px] flex items-center justify-center leading-tight text-center p-0.5">
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="font-hwp-body font-bold text-xs text-stone-900 whitespace-nowrap">플래닛독서학교장</span>
+                <div class="stamp-seal w-9 h-9 shrink-0 text-[9px] flex items-center justify-center leading-tight text-center p-0.5">
                   플래닛<br>학교장인
                 </div>
               </div>
@@ -1680,7 +1675,8 @@
     function updateAvatarRecipeText() {
       const STAGES = getStages();
       const names = selectedIndices.map((val, sIdx) => val !== null ? STAGES[sIdx].items[val].name : '미정');
-      document.getElementById('avatar-recipe-text').textContent = `✏️ 코디 조합: ${names.join(' · ')}`;
+      const recipeEl = document.getElementById('avatar-recipe-text');
+      if (recipeEl) recipeEl.textContent = `✏️ 코디 조합: ${names.join(' · ')}`;
 
       const codeStr = selectedIndices.map(v => v !== null ? v + 1 : 0).join('');
       document.getElementById('lib-code').textContent = `813.5-플2026-${codeStr}`;
@@ -1698,7 +1694,8 @@
       });
       document.getElementById('library-avatar-svg').innerHTML = '';
       document.getElementById('photo-placeholder').classList.remove('hidden');
-      document.getElementById('avatar-recipe-text').textContent = '✏️ 코디 노트: 백지 상태입니다.';
+      const recipeEl = document.getElementById('avatar-recipe-text');
+      if (recipeEl) recipeEl.textContent = '✏️ 코디 노트: 백지 상태입니다.';
       document.getElementById('pen-status-text').innerHTML = 
         `<span class="inline-block animate-bounce">✏️</span> 지우개로 깨끗이 지웠어요! 다시 1단계부터 [멈춰!]를 눌러보세요.`;
 
@@ -1752,10 +1749,13 @@
       }
     }
 
-    function downloadStudentCard() {
+    async function downloadStudentCard() {
       const cardEl = document.getElementById('capture-card-area');
       const nameVal = document.getElementById('input-name').value.trim() || '플래닛학우';
-      html2canvas(cardEl, { scale: 2, backgroundColor: '#fffdf9' }).then(canvas => {
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (e) {}
+      }
+      html2canvas(cardEl, { scale: 2, backgroundColor: '#fffdf9', useCORS: true }).then(canvas => {
         const link = document.createElement('a');
         link.download = `2026_플래닛독서학교_학생증_${nameVal}.png`;
         link.href = canvas.toDataURL('image/png');
