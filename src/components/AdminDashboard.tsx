@@ -334,16 +334,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <Trash2 className="w-3 h-3" />
               <span>로컬 캐시 비우기</span>
             </button>
-
-            <button
-              type="button"
-              onClick={() => handleSyncFromGoogleSheet(true)}
-              disabled={isSyncing}
-              className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#fff5f5] border border-[#e5c2c4] text-[#9e242b] text-[11px] font-sans font-medium flex items-center space-x-1 transition-all"
-              title="네트워크 오류 상황의 안내 문구(이유·할 일)를 검증합니다"
-            >
-              <span>오류 상태 점검</span>
-            </button>
           </div>
         </div>
         
