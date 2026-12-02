@@ -3,7 +3,6 @@ import {
   Receipt, 
   ArrowLeft, 
   CheckCircle2, 
-  Download, 
   Printer, 
   RefreshCw,
   X
@@ -236,57 +235,6 @@ export const SettlementReport: React.FC<SettlementReportProps> = ({
     return '₩' + num.toLocaleString('ko-KR');
   };
 
-  // 구글 시트 업로드용 샘플 CSV 다운로드 (10개 컬럼 전체 포함)
-  const handleExportCSV = () => {
-    const headers = [
-      '구분',
-      '항목명',
-      '세부내용',
-      '거래처',
-      '결제일자',
-      '금액(원)',
-      '결제수단',
-      '영수증종류',
-      '증빙번호',
-      '품목상세'
-    ];
-    const rows = settlementItems.map(item => {
-      const catLabel =
-        item.category === 'income'
-          ? '수입'
-          : item.category === 'expense_session1'
-            ? '1부지출'
-            : item.category === 'expense_session2'
-              ? '2부지출'
-              : '공통지출';
-      const breakdownStr = item.itemsBreakdown
-        .map(b => `${b.name}:${b.qty}:${b.unitPrice}`)
-        .join(' | ');
-      return [
-        catLabel,
-        `"${item.title.replace(/"/g, '""')}"`,
-        `"${item.detail.replace(/"/g, '""')}"`,
-        `"${item.vendor.replace(/"/g, '""')}"`,
-        item.date,
-        item.amount,
-        `"${item.paymentMethod.replace(/"/g, '""')}"`,
-        item.receiptType,
-        item.receiptNumber,
-        `"${breakdownStr.replace(/"/g, '""')}"`
-      ];
-    });
-
-    const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.setAttribute('download', `구글시트_업로드용_영수증정산_샘플.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
   // 인쇄 기능
   const handlePrint = () => {
     window.print();
@@ -314,15 +262,6 @@ export const SettlementReport: React.FC<SettlementReportProps> = ({
               자리 배치
             </button>
           )}
-          <button
-            onClick={handleExportCSV}
-            className="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-lg border border-[#c8c0b0] bg-white hover:bg-[#f0ece1] text-xs font-serif text-[#1b3323] transition-all shadow-sm"
-            title="CSV 파일로 저장"
-          >
-            <Download className="w-3.5 h-3.5 text-[#2e5238]" />
-            <span className="hidden sm:inline">CSV 다운로드</span>
-            <span className="sm:hidden">CSV</span>
-          </button>
           <button
             onClick={handlePrint}
             className="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-lg bg-[#1b3323] hover:bg-[#112217] text-white text-xs font-serif font-bold transition-all shadow-sm"
@@ -412,15 +351,6 @@ export const SettlementReport: React.FC<SettlementReportProps> = ({
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
               <span>{isSyncing ? '동기화 중...' : '시트 새로고침'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleExportCSV}
-              className="px-3 py-1.5 rounded-lg bg-white hover:bg-[#ede8dc] border border-[#1f1b18] text-[#1f1b18] text-xs font-serif font-bold flex items-center space-x-1 transition-all shadow-xs"
-            >
-              <Download className="w-3.5 h-3.5 text-[#b82828]" />
-              <span>정산 내역 CSV 다운로드</span>
             </button>
           </div>
         </div>
