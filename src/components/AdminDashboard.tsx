@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  ArrowLeft, ShieldCheck, Download, Search, CheckCircle2, 
+  ArrowLeft, ShieldCheck, Search, CheckCircle2, 
   Clock, Users, DollarSign, Lock, 
   RefreshCw, Trash2, Receipt, Printer
 } from 'lucide-react';
@@ -127,47 +127,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     }
   };
 
-  // CSV 엑셀 다운로드 (한글 깨짐 방지 UTF-8 BOM)
-  const handleExportCsv = () => {
-    const headers = [
-      '학번',
-      '성명',
-      '연락처',
-      '참석세션',
-      '도서제목',
-      '회비(원)',
-      '회비납부여부',
-      '신청일시',
-      '반뱃지',
-      '아바타코드',
-      '좌우명',
-      '아바타조합'
-    ];
-    const rows = records.map(r => [
-      r.studentNumber || '',
-      r.name,
-      r.phone,
-      r.session,
-      `"${(r.bookTitle || '').replace(/"/g, '""')}"`,
-      r.fee,
-      r.paymentStatus,
-      r.submittedAt || '',
-      `"${(r.badge || '').replace(/"/g, '""')}"`,
-      r.avatarCode || '',
-      `"${(r.motto || '').replace(/"/g, '""')}"`,
-      `"${(r.avatarRecipe || '').replace(/"/g, '""')}"`
-    ]);
-
-    const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(row => row.join(','))].join('\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `2026_플래닛연말모임_신청자명단_${new Date().toISOString().slice(0, 10)}.csv`;
-    link.click();
-    URL.revokeObjectURL(url);
-  };
-
   // 필터링된 기록
   const filteredRecords = records.filter(r => {
     const matchesSearch = !searchTerm.trim() ||
@@ -253,14 +212,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             >
               <Users className="w-3.5 h-3.5" />
               <span>자리 배치</span>
-            </button>
-
-            <button
-              onClick={handleExportCsv}
-              className="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-sans font-medium border border-[#2e5238] bg-[#2e5238] text-white hover:bg-[#23402c] flex items-center space-x-1.5 shadow-2xs transition-all"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>명단 CSV</span>
             </button>
           </div>
 
