@@ -147,26 +147,26 @@ export const TeaserPage: React.FC<TeaserPageProps> = ({ onExploreFullPage }) => 
   };
 
   return (
-    <div className="relative min-h-screen bg-[#fcfbf9] text-[#1f1b18] flex flex-col items-center justify-between p-4 sm:p-6 md:p-8 overflow-x-hidden selection:bg-[#b82828]/20 selection:text-[#b82828]">
+    <div className="relative min-h-screen bg-gradient-to-b from-[#fcfbf8] via-[#f8f5ed] to-[#f2ede2] text-[#1f1b18] flex flex-col items-center justify-between p-4 sm:p-6 md:p-8 overflow-x-hidden selection:bg-[#b82828]/20 selection:text-[#b82828]">
       
       {/* 상단 헤더: 학교 로고 & 종소리 버튼 */}
-      <header className="w-full max-w-4xl flex items-center justify-between py-2.5 sm:py-3 border-b border-[#e8e4dc] z-20">
-        <div className="flex items-center space-x-2 sm:space-x-3">
+      <header className="w-full max-w-4xl flex items-center justify-between py-3 sm:py-4 border-b border-[#e5dfd3] z-20">
+        <div className="flex items-center space-x-2.5 sm:space-x-3.5">
           <img 
             src={planetLogo} 
             alt="플래닛 로고" 
-            className="w-9 h-9 sm:w-11 sm:h-11 object-contain rounded-xl bg-white border border-[#e5e0d8] p-0.5 shadow-sm flex-shrink-0" 
+            className="w-9 h-9 sm:w-11 sm:h-11 object-contain rounded-xl bg-white border border-[#e6e0d4] p-1 shadow-xs flex-shrink-0" 
           />
           <div className="min-w-0">
-            <div className="flex items-center space-x-1.5 sm:space-x-2">
-              <span className="font-serif text-xs sm:text-sm tracking-wide text-[#1f1b18] font-bold truncate">
+            <div className="flex items-center space-x-2">
+              <span className="font-serif text-sm sm:text-base tracking-tight text-[#1f1b18] font-bold truncate">
                 플래닛 독서학교
               </span>
-              <span className="px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-mono text-[#555] border border-[#d8d3c7] bg-[#f0ece1] whitespace-nowrap">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-sans font-semibold text-[#5c5549] border border-[#ddd6c7] bg-white/80 whitespace-nowrap">
                 since 2017
               </span>
             </div>
-            <p className="text-[10px] sm:text-[11px] text-[#666] font-serif tracking-wide mt-0.5 truncate max-w-[190px] xs:max-w-xs sm:max-w-none">
+            <p className="text-[11px] sm:text-xs text-[#6e675c] font-sans mt-0.5 truncate max-w-[190px] xs:max-w-xs sm:max-w-none">
               플래닛 여러분을 위한 설레는 새학기와 추억의 수학여행
             </p>
           </div>
@@ -178,77 +178,76 @@ export const TeaserPage: React.FC<TeaserPageProps> = ({ onExploreFullPage }) => 
               setIsMuted(!isMuted);
               if (isMuted) playSchoolBellSound();
             }}
-            className="p-1.5 sm:p-2 rounded-lg border border-[#d8d3c7] hover:border-[#999] bg-white text-[#1f1b18] transition-all text-xs flex items-center space-x-1 sm:space-x-1.5 shadow-sm"
+            className="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-full border border-[#ddd6c7] hover:border-[#b8b0a0] bg-white/90 hover:bg-white text-[#1f1b18] transition-all text-xs flex items-center space-x-1.5 shadow-xs"
             title={isMuted ? "학교 종소리 켜기" : "음소거"}
           >
             {isMuted ? (
-              <BellOff className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#888]" />
+              <BellOff className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8c8579]" />
             ) : (
               <>
                 <Bell className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#b82828]" />
-                <span className="hidden sm:inline text-[11px] font-serif">종소리</span>
+                <span className="hidden sm:inline text-xs font-sans font-medium text-[#3b352e]">종소리</span>
               </>
             )}
           </button>
         </div>
       </header>
 
-      {/* 중앙 메인: 컨셉제안1 실물 나무 액자 초록 칠판 (Chalkboard) */}
-      <main className="w-full max-w-3xl my-auto py-4 sm:py-8 pb-20 sm:pb-8 flex flex-col items-center justify-center z-10 px-1 sm:px-0">
+      {/* 중앙 메인: 실물 나무 액자 초록 칠판 (Chalkboard) */}
+      <main className="w-full max-w-3xl my-auto py-6 sm:py-10 pb-20 sm:pb-10 flex flex-col items-center justify-center z-10 px-1 sm:px-0">
         
         {/* 상단 안내 태그 */}
-        <div className="text-center mb-4 sm:mb-5 space-y-1">
-          <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full border border-[#d8d3c7] bg-[#f0ece1] text-[#333] text-[10px] sm:text-[11px] font-serif shadow-sm">
-            <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#b82828]" />
+        <div className="text-center mb-5 sm:mb-6 space-y-1.5">
+          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full border border-[#dfd8c8] bg-white/85 text-[#2c2620] text-[11px] sm:text-xs font-sans font-medium shadow-2xs">
+            <Sparkles className="w-3.5 h-3.5 text-[#b82828]" />
             <span>2026 연말모임 특별 개교 안내</span>
           </div>
-          <div className="text-[11px] sm:text-xs font-serif text-[#666]">
-            2026년 12월 19일 (토요일) 오전 10:00 개학식
+          <div className="text-xs font-sans text-[#6e675c]">
+            2026년 12월 19일 (토) 오전 10:00 개학식
           </div>
         </div>
 
-        {/* 대형 나무 액자 칠판 컨테이너 (흰 배경 위에서 선명하게 돋보임) */}
+        {/* 대형 나무 액자 칠판 컨테이너 */}
         <div className="relative w-full max-w-2xl">
           
           <div 
             onClick={handleChalkboardClick}
-            className="cursor-pointer relative chalkboard-frame rounded-lg overflow-hidden transition-all duration-300 hover:shadow-2xl"
+            className="group cursor-pointer relative chalkboard-frame rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-0.5"
           >
             {/* 칠판 본체 (Chalkboard Surface) */}
-            <div className="chalkboard-surface p-4 sm:p-10 text-center relative select-none">
+            <div className="chalkboard-surface p-6 sm:p-12 text-center relative select-none">
               
-              {/* 분필가루 얼룩 효과 */}
+              {/* 분필가루 은은한 조명 효과 */}
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(255,255,255,0.06),_transparent_70%)] pointer-events-none"></div>
 
-              {/* 칠판 분필 메인 타이틀 (컨셉제안1 재현) */}
-              <div className="space-y-3 sm:space-y-4 py-3 sm:py-6">
-                <div className="inline-block border-b-2 border-dashed border-[#ffffff]/30 pb-2">
-                  <h1 className="chalk-text font-serif text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#f7f5ed]">
+              {/* 칠판 분필 메인 타이틀 */}
+              <div className="space-y-3.5 sm:space-y-5 py-4 sm:py-6">
+                <div className="text-[11px] sm:text-xs font-sans font-semibold text-[#dfc27d] tracking-[0.2em] uppercase">
+                  2026 PLANET YEAR-END GATHERING
+                </div>
+
+                <div className="inline-block border-b border-dashed border-white/25 pb-3">
+                  <h1 className="chalk-text font-serif text-2xl sm:text-4xl md:text-[2.75rem] font-bold tracking-tight text-[#f8f6ef] leading-tight">
                     〈 플래닛의 새학기 〉
                   </h1>
                 </div>
 
-                <div className="text-xs sm:text-sm font-serif text-[#dfc27d] tracking-widest font-bold">
-                  2026 플래닛 연말모임
-                </div>
-
-                {/* 칠판 분필 감성 글귀 (컨셉제안3 재현) */}
-                <div className="pt-2 text-xs sm:text-sm font-serif text-[#ede8dc] leading-relaxed max-w-lg mx-auto opacity-90">
+                {/* 칠판 분필 감성 글귀 */}
+                <div className="pt-2 text-xs sm:text-sm font-serif text-[#e8e3d6] leading-7 max-w-md mx-auto">
                   <p>우리가 사랑한 플래닛,</p>
                   <p>무사히 거쳐온 하나의 큰 변화를 축하하고</p>
-                  <p className="font-bold text-[#f7f5ed]">앞으로도 새학기처럼 신선하길 기원하며.</p>
+                  <p className="font-bold text-[#f8f6ef]">앞으로도 새학기처럼 신선하길 기원하며.</p>
                 </div>
               </div>
 
-              {/* 칠판 하단: 분필 받침대 & 지우개 인터랙션 힌트 */}
-              <div className="mt-6 pt-4 border-t border-[#ffffff]/15 flex items-center justify-between text-xs font-serif text-[#a8b8ae]">
+              {/* 칠판 하단: 분필 받침대 & 열기 힌트 */}
+              <div className="mt-6 pt-4 border-t border-white/12 flex items-center justify-between text-xs font-sans text-[#a8b8ae]">
                 <div className="flex items-center space-x-2">
-                  <span className="w-5 h-2 bg-[#f7f5ed] rounded-sm inline-block shadow-sm"></span>
-                  <span className="w-4 h-2 bg-[#dfc27d] rounded-sm inline-block shadow-sm rotate-12"></span>
-                  <span className="text-[11px] text-[#cfc5b2]">하얀 분필</span>
+                  <span className="w-5 h-1.5 bg-[#f7f5ed] rounded-xs inline-block opacity-90"></span>
+                  <span className="w-3.5 h-1.5 bg-[#dfc27d] rounded-xs inline-block rotate-6 opacity-90"></span>
                 </div>
 
-                <div className="text-[11px] text-[#f7f5ed] bg-[#16231b] px-3 py-1 rounded border border-[#ffffff]/30 animate-pulse">
+                <div className="text-[11px] sm:text-xs font-medium text-[#f8f6ef] bg-white/10 group-hover:bg-white/18 px-3.5 py-1.5 rounded-full border border-white/20 transition-colors">
                   {isOpened ? "▲ 칠판을 눌러 안내장 접기" : "▼ 칠판을 눌러 가정통신문 펼치기"}
                 </div>
               </div>
@@ -256,15 +255,15 @@ export const TeaserPage: React.FC<TeaserPageProps> = ({ onExploreFullPage }) => 
             </div>
           </div>
 
-          {/* 펼쳐졌을 때: 갱지 가정통신문 프리뷰 (초대장.png 서식 반영) */}
+          {/* 펼쳐졌을 때: 갱지 가정통신문 프리뷰 */}
           <div 
-            className={`transition-all duration-700 overflow-hidden ${
+            className={`transition-all duration-500 overflow-hidden ${
               isOpened 
                 ? 'max-h-[1200px] opacity-100 mt-5' 
                 : 'max-h-0 opacity-0'
             }`}
           >
-            <div className="retro-gazette-paper rounded-lg p-3 sm:p-8 text-[#1f1b18] shadow-2xl border-2 border-[#1f1b18]/40 space-y-3.5 sm:space-y-5">
+            <div className="retro-gazette-paper rounded-2xl p-4 sm:p-8 text-[#1f1b18] shadow-[0_20px_50px_-15px_rgba(31,27,24,0.18)] border border-[#d6cec0] space-y-4 sm:space-y-5">
               
               {/* 가정통신문 헤더 박스 (초대장.png와 100% 동일한 격자 서식) */}
               <div className="border-2 border-[#1f1b18] grid grid-cols-4 sm:grid-cols-5 text-center text-xs font-serif">
@@ -403,29 +402,29 @@ export const TeaserPage: React.FC<TeaserPageProps> = ({ onExploreFullPage }) => 
 
         </div>
 
-        {/* 칠판 D-Day 분필 카운트다운 타이머 (깔끔한 화이트 카드) */}
-        <div className="w-full max-w-xl mt-6 p-4 rounded-xl border border-[#e0dad0] bg-white text-center shadow-md">
-          <div className="flex items-center justify-center space-x-1.5 text-[#1f1b18] text-xs font-serif mb-2.5">
-            <Clock className="w-3.5 h-3.5 text-[#b82828]" />
-            <span className="font-bold">개학식 D-Day 카운트다운 • 2026. 12. 19. (토) 오전 10:00</span>
+        {/* 칠판 D-Day 카운트다운 타이머 */}
+        <div className="w-full max-w-xl mt-7 px-5 py-4 rounded-2xl border border-[#e3ddd1] bg-white/90 backdrop-blur-xs text-center shadow-[0_8px_24px_-8px_rgba(31,27,24,0.08)]">
+          <div className="flex items-center justify-center space-x-1.5 text-[#3b352e] text-xs font-sans font-medium mb-3">
+            <Clock className="w-3.5 h-3.5 text-[#9e242b]" />
+            <span>개학식 카운트다운 · 2026. 12. 19. (토) 10:00</span>
           </div>
 
-          <div className="grid grid-cols-4 gap-2 text-[#1f1b18]">
-            <div className="bg-[#f8f6f0] p-2.5 rounded-lg border border-[#e8e4dc]">
-              <span className="font-mono text-xl sm:text-2xl font-black text-[#b82828] block">{timeLeft.days}</span>
-              <span className="text-[10px] text-[#777] font-serif">일 (Days)</span>
+          <div className="grid grid-cols-4 gap-2.5 text-[#1f1b18]">
+            <div className="bg-[#faf8f3] py-3 px-2 rounded-xl border border-[#ece6da]">
+              <span className="font-sans tabular-nums text-xl sm:text-2xl font-extrabold text-[#1f1b18] block tracking-tight">{timeLeft.days}</span>
+              <span className="text-[10px] text-[#7a7367] font-sans font-medium mt-0.5 block">DAYS</span>
             </div>
-            <div className="bg-[#f8f6f0] p-2.5 rounded-lg border border-[#e8e4dc]">
-              <span className="font-mono text-xl sm:text-2xl font-black text-[#b82828] block">{timeLeft.hours}</span>
-              <span className="text-[10px] text-[#777] font-serif">시간 (Hours)</span>
+            <div className="bg-[#faf8f3] py-3 px-2 rounded-xl border border-[#ece6da]">
+              <span className="font-sans tabular-nums text-xl sm:text-2xl font-extrabold text-[#1f1b18] block tracking-tight">{String(timeLeft.hours).padStart(2, '0')}</span>
+              <span className="text-[10px] text-[#7a7367] font-sans font-medium mt-0.5 block">HOURS</span>
             </div>
-            <div className="bg-[#f8f6f0] p-2.5 rounded-lg border border-[#e8e4dc]">
-              <span className="font-mono text-xl sm:text-2xl font-black text-[#b82828] block">{timeLeft.minutes}</span>
-              <span className="text-[10px] text-[#777] font-serif">분 (Minutes)</span>
+            <div className="bg-[#faf8f3] py-3 px-2 rounded-xl border border-[#ece6da]">
+              <span className="font-sans tabular-nums text-xl sm:text-2xl font-extrabold text-[#1f1b18] block tracking-tight">{String(timeLeft.minutes).padStart(2, '0')}</span>
+              <span className="text-[10px] text-[#7a7367] font-sans font-medium mt-0.5 block">MINS</span>
             </div>
-            <div className="bg-[#f8f6f0] p-2.5 rounded-lg border border-[#e8e4dc]">
-              <span className="font-mono text-xl sm:text-2xl font-black text-[#b82828] block">{timeLeft.seconds}</span>
-              <span className="text-[10px] text-[#777] font-serif">초 (Seconds)</span>
+            <div className="bg-[#faf8f3] py-3 px-2 rounded-xl border border-[#ece6da]">
+              <span className="font-sans tabular-nums text-xl sm:text-2xl font-extrabold text-[#9e242b] block tracking-tight">{String(timeLeft.seconds).padStart(2, '0')}</span>
+              <span className="text-[10px] text-[#7a7367] font-sans font-medium mt-0.5 block">SECS</span>
             </div>
           </div>
         </div>

@@ -185,35 +185,35 @@ export const OfficialInvitation: React.FC<OfficialInvitationProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#fcfbf9] text-[#1f1b18] font-sans selection:bg-[#b82828]/20 selection:text-[#b82828]">
+    <div className="min-h-screen bg-[#faf8f4] text-[#1f1b18] font-sans selection:bg-[#9e242b]/15 selection:text-[#9e242b]">
       
       {/* 상단 엠블럼 및 네비게이션 헤더 */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#e8e4dc] px-3 sm:px-6 py-2.5 sm:py-3 shadow-sm">
+      <header className="sticky top-0 z-40 bg-[#fcfbf8]/92 backdrop-blur-md border-b border-[#e5dfd3] px-3 sm:px-6 py-3 shadow-[0_4px_20px_-10px_rgba(31,27,24,0.08)]">
         <div className="max-w-4xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-2.5">
           
-          {/* 상단 1단: 티저로 돌아가기 & 학교 로고 & (모바일일 때 QR버튼) */}
+          {/* 상단 1단: 티저로 돌아가기 & 학교 로고 */}
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2 sm:space-x-3">
+            <div className="flex items-center space-x-2.5 sm:space-x-3">
               <button
                 onClick={onBackToTeaser}
-                className="p-1 sm:p-1.5 rounded-lg border border-[#d8d3c7] bg-[#f8f6f0] hover:bg-[#ede8dc] text-[#1f1b18] transition-colors flex items-center space-x-1 text-xs font-serif"
+                className="px-2.5 py-1.5 rounded-full border border-[#ddd6c8] bg-white hover:bg-[#f4f0e6] text-[#3a332d] transition-colors flex items-center space-x-1.5 text-xs font-medium shadow-2xs"
                 title="교실 칠판으로 돌아가기"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
+                <ArrowLeft className="w-3.5 h-3.5 text-[#6b6258]" />
                 <span className="hidden sm:inline">교실 칠판</span>
               </button>
               
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center space-x-2.5">
                 <img 
                   src={planetLogo} 
                   alt="플래닛 로고" 
-                  className="w-7 h-7 sm:w-8 sm:h-8 object-contain rounded bg-white border border-[#e5e0d8] p-0.5 shadow-sm" 
+                  className="w-8 h-8 sm:w-8.5 sm:h-8.5 object-contain rounded-lg bg-white border border-[#e5dfd3] p-0.5 shadow-2xs" 
                 />
                 <div>
-                  <div className="text-xs sm:text-sm font-serif font-bold text-[#1f1b18] tracking-wide">
+                  <div className="text-xs sm:text-sm font-serif font-bold text-[#1f1b18] tracking-tight">
                     플래닛 독서학교
                   </div>
-                  <div className="text-[9px] sm:text-[10px] text-[#666] font-serif">
+                  <div className="text-[10px] text-[#7a7167] font-sans">
                     제2026-1호 가정통신문
                   </div>
                 </div>
@@ -221,14 +221,17 @@ export const OfficialInvitation: React.FC<OfficialInvitationProps> = ({
             </div>
           </div>
 
-          {/* 탭 네비게이션 & (데스크톱일 때 QR버튼) */}
-          <div className="flex items-center justify-between md:justify-end space-x-1 sm:space-x-2 overflow-x-auto scrollbar-none pb-0.5 -mx-1 px-1">
-            <nav aria-label="가정통신문 주요 메뉴" className="flex items-center space-x-1 sm:space-x-2">
+          {/* 탭 네비게이션 */}
+          <div className="flex items-center justify-between md:justify-end overflow-x-auto scrollbar-none -mx-1 px-1">
+            <nav
+              aria-label="가정통신문 주요 메뉴"
+              className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#f0ece2] border border-[#e3ddd0]"
+            >
               {[
                 { id: 'letter', label: '가정통신문' },
                 { id: 'timeline', label: '일과표 안내' },
-                { id: 'lookbook', label: '드레스 코드 룩북' },
-                { id: 'rsvp', label: '참가 신청(회신서)' },
+                { id: 'lookbook', label: '드레스코드' },
+                { id: 'rsvp', label: '참가 신청' },
                 { id: 'guestbook', label: '한 줄 방명록' }
               ].map((tab) => (
                 <button
@@ -236,10 +239,10 @@ export const OfficialInvitation: React.FC<OfficialInvitationProps> = ({
                   type="button"
                   aria-current={activeTab === tab.id ? 'page' : undefined}
                   onClick={() => setActiveTab(tab.id as TabType)}
-                  className={`px-2 py-1 sm:px-2.5 sm:py-1.5 rounded text-[11px] sm:text-xs font-serif whitespace-nowrap transition-all ${
+                  className={`px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-sans whitespace-nowrap transition-all ${
                     activeTab === tab.id
-                      ? 'bg-[#b82828] text-white font-bold shadow-sm'
-                      : 'text-[#555] hover:text-[#111] hover:bg-[#f0ece1]'
+                      ? 'bg-white text-[#9e242b] font-semibold shadow-xs ring-1 ring-black/5'
+                      : 'text-[#5c544b] hover:text-[#1f1b18] hover:bg-white/50 font-medium'
                   }`}
                 >
                   {tab.label}
@@ -251,7 +254,7 @@ export const OfficialInvitation: React.FC<OfficialInvitationProps> = ({
       </header>
 
       {/* 중앙 메인 컨텐츠 영역 */}
-      <main className="max-w-4xl mx-auto px-2.5 sm:px-6 py-5 sm:py-10 pb-24 sm:pb-12">
+      <main className="max-w-4xl mx-auto px-3 sm:px-6 py-6 sm:py-10 pb-28 sm:pb-16">
         
         {/* ========================================================= */}
         {/* TAB 1: PLANET 가정통신문 (초대장.png 양식 100% 재현)      */}
@@ -260,43 +263,43 @@ export const OfficialInvitation: React.FC<OfficialInvitationProps> = ({
           <div className="space-y-6 animate-fadeIn">
             
             {/* 갱지 가정통신문 카드 */}
-            <div className="relative retro-gazette-paper p-3.5 sm:p-8 md:p-12 rounded-xl text-[#1f1b18] shadow-xl border-2 border-[#1f1b18]/40 overflow-hidden space-y-4 sm:space-y-6">
+            <div className="relative retro-gazette-paper p-4 sm:p-9 md:p-12 rounded-2xl text-[#1f1b18] shadow-[0_16px_44px_-12px_rgba(31,27,24,0.1)] border border-[#d8d0c1] overflow-hidden space-y-5 sm:space-y-7">
               
               {/* 상단 공문 헤더 박스 (초대장.png) */}
-              <div className="border-2 border-[#1f1b18] grid grid-cols-4 sm:grid-cols-5 text-center text-xs font-serif">
-                <div className="col-span-1 border-r-2 border-[#1f1b18] p-1.5 sm:p-4 flex items-center justify-center bg-white">
+              <div className="border border-[#2c2620] grid grid-cols-4 sm:grid-cols-5 text-center text-xs font-serif bg-white/75 rounded-xs overflow-hidden">
+                <div className="col-span-1 border-r border-[#2c2620] p-2 sm:p-4 flex items-center justify-center bg-white">
                   <img src={planetLogo} alt="PLANET" className="w-12 sm:w-20 md:w-24 h-auto object-contain" />
                 </div>
-                <div className="col-span-2 sm:col-span-3 border-r-2 border-[#1f1b18] p-1.5 sm:p-4 flex items-center justify-center">
-                  <h1 className="font-serif text-sm sm:text-2xl md:text-3xl font-black tracking-[0.15em] sm:tracking-[0.3em] text-[#111]">
+                <div className="col-span-2 sm:col-span-3 border-r border-[#2c2620] p-2 sm:p-4 flex items-center justify-center">
+                  <h1 className="font-serif text-base sm:text-2xl md:text-3xl font-bold tracking-[0.18em] sm:tracking-[0.32em] text-[#181512]">
                     가 정 통 신 문
                   </h1>
                 </div>
-                <div className="col-span-1 p-1 sm:p-3 flex flex-col justify-center text-[9px] sm:text-xs font-serif text-left leading-tight bg-white/40">
-                  <div className="font-bold truncate">플래닛독서학교</div>
-                  <div className="truncate">제2026-1호</div>
-                  <div className="font-mono text-[#333] text-[8px] sm:text-xs">2026.12.19.</div>
+                <div className="col-span-1 p-1.5 sm:p-3.5 flex flex-col justify-center text-[9px] sm:text-xs font-sans text-left leading-snug bg-[#f7f4ec]/80">
+                  <div className="font-semibold text-[#1f1b18] truncate">플래닛독서학교</div>
+                  <div className="text-[#5c544b] truncate">제2026-1호</div>
+                  <div className="font-mono text-[#6b6258] text-[8px] sm:text-[11px] tabular-nums mt-0.5">2026.12.19.</div>
                 </div>
               </div>
 
               {/* 결재란 (담당 - 부장 - 교장) 직인 */}
               <div className="flex justify-end">
-                <div className="border border-[#1f1b18] inline-grid grid-cols-3 text-center text-[9px] sm:text-[10px] font-serif bg-white/60">
-                  <div className="border-r border-[#1f1b18] p-1 px-1.5 sm:px-3">
-                    <div className="text-[#666] border-b border-[#1f1b18] pb-0.5">담 당</div>
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 mx-auto mt-0.5 sm:mt-1 rounded-full border border-[#b82828] text-[#b82828] flex items-center justify-center font-bold text-[8px] sm:text-[9px] rotate-[-5deg]">
+                <div className="border border-[#3d352e] inline-grid grid-cols-3 text-center text-[9px] sm:text-[10px] font-serif bg-white/80 rounded-2xs">
+                  <div className="border-r border-[#3d352e] p-1 px-2 sm:px-3">
+                    <div className="text-[#6b6258] border-b border-[#3d352e]/50 pb-0.5">담 당</div>
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 mx-auto mt-1 rounded-full border border-[#9e242b]/80 text-[#9e242b] flex items-center justify-center font-bold text-[8px] sm:text-[9px] rotate-[-5deg]">
                       확인
                     </div>
                   </div>
-                  <div className="border-r border-[#1f1b18] p-1 px-1.5 sm:px-3">
-                    <div className="text-[#666] border-b border-[#1f1b18] pb-0.5">부 장</div>
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 mx-auto mt-0.5 sm:mt-1 rounded-full border border-[#b82828] text-[#b82828] flex items-center justify-center font-bold text-[8px] sm:text-[9px] rotate-[8deg]">
+                  <div className="border-r border-[#3d352e] p-1 px-2 sm:px-3">
+                    <div className="text-[#6b6258] border-b border-[#3d352e]/50 pb-0.5">부 장</div>
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 mx-auto mt-1 rounded-full border border-[#9e242b]/80 text-[#9e242b] flex items-center justify-center font-bold text-[8px] sm:text-[9px] rotate-[7deg]">
                       결재
                     </div>
                   </div>
-                  <div className="p-1 px-1.5 sm:px-3">
-                    <div className="text-[#666] border-b border-[#1f1b18] pb-0.5">교 장</div>
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 mx-auto mt-0.5 sm:mt-1 rounded-full border-2 border-[#b82828] text-[#b82828] flex items-center justify-center font-bold text-[8px] sm:text-[9px] rotate-[-12deg]">
+                  <div className="p-1 px-2 sm:px-3">
+                    <div className="text-[#6b6258] border-b border-[#3d352e]/50 pb-0.5">교 장</div>
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 mx-auto mt-1 rounded-full border-[1.5px] border-[#9e242b] text-[#9e242b] flex items-center justify-center font-bold text-[8px] sm:text-[9px] rotate-[-10deg]">
                       플래닛
                     </div>
                   </div>
@@ -305,15 +308,18 @@ export const OfficialInvitation: React.FC<OfficialInvitationProps> = ({
 
               {/* 제목 서브 헤더 */}
               <div className="text-center py-1 sm:py-2">
-                <h2 className="font-serif text-sm sm:text-xl font-bold text-[#1f1b18]">
-                  - 2026 플래닛 연말 파티 「플래닛의 새학기」 안내 -
+                <p className="text-[11px] font-mono tracking-[0.2em] text-[#8a7f71] uppercase mb-1">
+                  2026 Year-End Gathering Notice
+                </p>
+                <h2 className="font-serif text-base sm:text-xl md:text-2xl font-bold text-[#181512] tracking-tight">
+                  2026 플래닛 연말 파티 「플래닛의 새학기」 안내
                 </h2>
               </div>
 
               {/* 본문 안내문 (초대장.png 원문 인용) */}
-              <div className="font-serif text-xs sm:text-sm leading-relaxed text-[#2c2621] space-y-2.5 sm:space-y-3 bg-white/70 p-3.5 sm:p-5 rounded border border-[#1f1b18]/20">
+              <div className="font-serif text-xs sm:text-[15px] leading-[1.85] text-[#2c2621] space-y-3 bg-white/80 p-4 sm:p-6 rounded-xl border border-[#e2dbd0]">
                 <p>
-                  <strong>플래닛 여러분, 안녕하십니까?</strong> 날씨가 부쩍 추워지고, 2026년의 마무리가 다가오고 있습니다.
+                  <strong className="text-[#181512]">플래닛 여러분, 안녕하십니까?</strong> 날씨가 부쩍 추워지고, 2026년의 마무리가 다가오고 있습니다.
                   책을 사랑하는 마음으로 플래닛 활동에 관심을 갖고 모임 발전에 협조해주시는 회원 여러분께 진심으로 감사드리며, 
                   2026년 플래닛 연말 파티를 아래와 같이 개최하고자 합니다.
                 </p>
@@ -324,97 +330,97 @@ export const OfficialInvitation: React.FC<OfficialInvitationProps> = ({
               </div>
 
               {/* 표: 일시 / 프로그램 / 장소 / 대상 (모바일 폭 가로 넘침 방지) */}
-              <div className="w-full overflow-hidden">
-                <table className="w-full border-collapse border-2 border-[#1f1b18] text-[11px] sm:text-sm font-serif text-center break-keep">
+              <div className="w-full overflow-hidden rounded-lg border border-[#3d352e]">
+                <table className="w-full border-collapse text-[11px] sm:text-sm font-sans text-center break-keep">
                   <thead>
-                    <tr className="bg-[#ede8dc] font-bold">
-                      <th className="border border-[#1f1b18] p-1.5 sm:p-2.5">일시</th>
-                      <th className="border border-[#1f1b18] p-1.5 sm:p-2.5">프로그램</th>
-                      <th className="border border-[#1f1b18] p-1.5 sm:p-2.5">장소</th>
-                      <th className="border border-[#1f1b18] p-1.5 sm:p-2.5">대상</th>
+                    <tr className="bg-[#f1ede3] font-semibold text-[#2c2620] border-b border-[#3d352e]">
+                      <th className="border-r border-[#d5cdbf] p-2 sm:p-3">일시</th>
+                      <th className="border-r border-[#d5cdbf] p-2 sm:p-3">프로그램</th>
+                      <th className="border-r border-[#d5cdbf] p-2 sm:p-3">장소</th>
+                      <th className="p-2 sm:p-3">대상</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr className="bg-white/80">
-                      <td className="border border-[#1f1b18] p-1.5 sm:p-3 font-mono text-[10px] sm:text-xs">
+                  <tbody className="divide-y divide-[#ddd5c7]">
+                    <tr className="bg-white/90">
+                      <td className="border-r border-[#e5dfd3] p-2 sm:p-3.5 font-mono text-[10px] sm:text-xs text-[#3a332d] tabular-nums">
                         2026. 12. 19. (토)<br />10:00 ~ 17:00
                       </td>
-                      <td className="border border-[#1f1b18] p-1.5 sm:p-3 font-bold text-[#b82828]">
+                      <td className="border-r border-[#e5dfd3] p-2 sm:p-3.5 font-serif font-bold text-[#9e242b]">
                         플래닛 연말파티<br />「플래닛의 새학기」
                       </td>
-                      <td className="border border-[#1f1b18] p-1.5 sm:p-3">
-                        <div>공간나인 강남점</div>
+                      <td className="border-r border-[#e5dfd3] p-2 sm:p-3.5">
+                        <div className="font-medium text-[#1f1b18]">공간나인 강남점</div>
                         <a
                           href="https://naver.me/5YFcRJ4m"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-block mt-0.5 text-[10px] font-bold text-[#2e5238] hover:underline"
+                          className="inline-block mt-1 text-[10px] sm:text-[11px] font-semibold text-[#2e5238] hover:underline"
                         >
-                          📍 지도보기 ↗
+                          지도보기 ↗
                         </a>
                       </td>
-                      <td className="border border-[#1f1b18] p-1.5 sm:p-3">플래닛 멤버<br />누구나</td>
+                      <td className="p-2 sm:p-3.5 text-[#4a423a]">플래닛 멤버<br />누구나</td>
                     </tr>
-                    <tr className="bg-white/80">
-                      <td className="border border-[#1f1b18] p-1.5 sm:p-3 font-mono text-[10px] sm:text-xs">
+                    <tr className="bg-white/90">
+                      <td className="border-r border-[#e5dfd3] p-2 sm:p-3.5 font-mono text-[10px] sm:text-xs text-[#3a332d] tabular-nums">
                         2026. 12. 19. (토)<br />18:00 ~ LATE
                       </td>
-                      <td className="border border-[#1f1b18] p-1.5 sm:p-3 font-bold text-[#2e5238]">
+                      <td className="border-r border-[#e5dfd3] p-2 sm:p-3.5 font-serif font-bold text-[#2e5238]">
                         연말파티 뒷풀이<br />「플래닛의 수학여행」
                       </td>
-                      <td className="border border-[#1f1b18] p-1.5 sm:p-3">
-                        <div>포켓데이라운지</div>
+                      <td className="border-r border-[#e5dfd3] p-2 sm:p-3.5">
+                        <div className="font-medium text-[#1f1b18]">포켓데이라운지</div>
                         <a
                           href="https://naver.me/FRoU25qb"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-block mt-0.5 text-[10px] font-bold text-[#2e5238] hover:underline"
+                          className="inline-block mt-1 text-[10px] sm:text-[11px] font-semibold text-[#2e5238] hover:underline"
                         >
-                          📍 지도보기 ↗
+                          지도보기 ↗
                         </a>
                       </td>
-                      <td className="border border-[#1f1b18] p-1.5 sm:p-3">연말파티 참여자<br />中 희망자</td>
+                      <td className="p-2 sm:p-3.5 text-[#4a423a]">연말파티 참여자<br />中 희망자</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
 
               {/* 주의사항 박스 (초대장.png 원문) */}
-              <div className="border-2 border-[#1f1b18] p-4 bg-white/90 text-xs sm:text-sm font-serif space-y-2">
-                <div className="font-bold text-[#1f1b18]">
-                  ■ 주의사항 ■
+              <div className="border border-[#d8d0c1] rounded-xl p-4 sm:p-5 bg-white/90 text-xs sm:text-sm font-sans space-y-2.5">
+                <div className="font-serif font-bold text-[#1f1b18] text-sm">
+                  참석 안내 및 준비물
                 </div>
-                <ol className="list-decimal list-inside space-y-1.5 text-[#2c2621] leading-relaxed">
-                  <li><strong>참여 비용:</strong> 1부 30,000원 / 2부 10,000원 (회신서 제출 후 계좌 입금)</li>
-                  <li><strong>드레스 코드:</strong> 학생다운 프레피룩 복장 (※ 드레스 코드는 선택 참여)</li>
-                  <li><strong>준비물:</strong> 학우에게 선물할 도서 1권 이상, 필기구, 꺾이지 않는 텐션과 열린 마음</li>
+                <ol className="list-decimal list-inside space-y-1.5 text-[#3a332d] leading-relaxed">
+                  <li><strong className="text-[#1f1b18]">참여 비용:</strong> 1부 30,000원 / 2부 10,000원 (회신서 제출 후 계좌 입금)</li>
+                  <li><strong className="text-[#1f1b18]">드레스 코드:</strong> 학생다운 프레피룩 복장 <span className="text-[#7a7167]">(드레스 코드는 선택 참여)</span></li>
+                  <li><strong className="text-[#1f1b18]">준비물:</strong> 학우에게 선물할 도서 1권 이상, 필기구, 꺾이지 않는 텐션과 열린 마음</li>
                 </ol>
               </div>
 
               {/* 하단 날짜 및 서명 */}
-              <div className="text-center pt-3 font-serif space-y-1">
-                <div className="text-xs font-mono text-[#555]">2026. 10. 24.</div>
-                <div className="text-lg font-black text-[#111] tracking-wider">
+              <div className="text-center pt-2 font-serif space-y-1">
+                <div className="text-xs font-mono text-[#7a7167] tabular-nums">2026. 10. 24.</div>
+                <div className="text-lg sm:text-xl font-bold text-[#181512] tracking-widest">
                   연말파티준비위원회 일동
                 </div>
               </div>
 
               {/* 절취선 및 참가 신청서(회신서) 바로가기 */}
-              <div className="pt-4 sm:pt-6 border-t-2 border-dashed border-[#1f1b18]/40 text-center space-y-3 sm:space-y-4">
-                <div className="text-xs font-serif text-[#666] tracking-wider">
-                  ---------------------- (절  취  선) ----------------------
+              <div className="pt-5 sm:pt-7 border-t border-dashed border-[#bfb6a6] text-center space-y-4">
+                <div className="text-[11px] font-sans text-[#8a7f71] tracking-[0.25em]">
+                  절 취 선
                 </div>
 
                 {/* 참가 신청서 바로가기 안내 박스 */}
-                <div className="bg-[#f8f6f0] border-2 border-[#1f1b18] rounded-xl p-4 sm:p-6 shadow-sm space-y-3 max-w-xl mx-auto">
-                  <div className="space-y-1">
-                    <span className="inline-block px-2 py-0.5 rounded bg-[#b82828] text-white font-mono text-[10px] font-bold">
-                      RSVP NOTICE
+                <div className="bg-white border border-[#d8d0c1] rounded-2xl p-5 sm:p-7 shadow-xs space-y-4 max-w-xl mx-auto">
+                  <div className="space-y-1.5">
+                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#9e242b]/10 text-[#9e242b] font-mono text-[10px] font-semibold tracking-wider">
+                      RSVP REPLY SLIP
                     </span>
-                    <h3 className="font-serif text-base sm:text-lg font-bold text-[#1f1b18]">
+                    <h3 className="font-serif text-base sm:text-lg font-bold text-[#181512]">
                       2026 플래닛 연말모임 가정통신문 회신서
                     </h3>
-                    <p className="text-xs text-[#555] font-serif">
+                    <p className="text-xs text-[#6b6258] font-sans">
                       참석 여부 및 선물 도서 힌트를 제출하고 모바일 학생증을 발급받으세요.
                     </p>
                   </div>
@@ -422,14 +428,14 @@ export const OfficialInvitation: React.FC<OfficialInvitationProps> = ({
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
                     <button
                       onClick={() => setActiveTab('rsvp')}
-                      className="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#b82828] hover:bg-[#961e1e] text-white font-serif font-bold text-sm sm:text-base shadow-md flex items-center justify-center space-x-2 transition-all active:scale-98"
+                      className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#9e242b] hover:bg-[#831d23] text-white font-sans font-semibold text-sm shadow-sm flex items-center justify-center space-x-2 transition-all active:scale-98"
                     >
                       <Send className="w-4 h-4" />
-                      <span>참가 신청서 (회신서) 바로 작성하기</span>
+                      <span>참가 신청서 (회신서) 작성하기</span>
                     </button>
                     <button
                       onClick={() => setActiveTab('timeline')}
-                      className="w-full sm:w-auto px-5 py-3 rounded-lg border border-[#1f1b18]/40 bg-white hover:bg-[#ede8dc] text-[#1f1b18] font-serif font-bold text-sm transition-all"
+                      className="w-full sm:w-auto px-5 py-3 rounded-xl border border-[#d8d0c1] bg-[#faf8f4] hover:bg-[#f0ece2] text-[#2c2620] font-sans font-medium text-sm transition-all"
                     >
                       일과표 세부 일정 보기
                     </button>
@@ -446,13 +452,16 @@ export const OfficialInvitation: React.FC<OfficialInvitationProps> = ({
         {/* TAB 2: 일과표 안내 (1부 새학기 & 2부 수학여행 상세)        */}
         {/* ========================================================= */}
         {activeTab === 'timeline' && (
-          <div className="space-y-6 animate-fadeIn">
+          <div className="space-y-7 animate-fadeIn">
             
-            <div className="text-center space-y-1 mb-4">
-              <h2 className="font-serif text-2xl font-bold text-[#1f1b18]">
+            <div className="text-center space-y-1.5 mb-2">
+              <p className="text-[11px] font-mono tracking-[0.2em] text-[#8a7f71] uppercase">
+                Daily Schedule
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#181512] tracking-tight">
                 2026 플래닛 연말모임 일과표
               </h2>
-              <p className="text-xs font-serif text-[#666]">
+              <p className="text-xs sm:text-sm font-sans text-[#6b6258]">
                 낮의 「플래닛의 새학기」와 밤의 「플래닛의 수학여행」 세부 시간표입니다.
               </p>
             </div>
@@ -460,45 +469,45 @@ export const OfficialInvitation: React.FC<OfficialInvitationProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               
               {/* 1부 새학기 */}
-              <div className="p-5 rounded-xl border border-[#e0dad0] bg-white shadow-md space-y-4">
-                <div className="border-b border-[#eee] pb-3">
-                  <span className="px-2 py-0.5 rounded bg-[#b82828] text-white text-[11px] font-bold font-serif">
+              <div className="p-6 rounded-2xl border border-[#e3ddd1] bg-white shadow-xs space-y-5">
+                <div className="border-b border-[#efeae0] pb-4">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#9e242b]/10 text-[#9e242b] text-[11px] font-semibold font-sans">
                     1부 메인 모임
                   </span>
-                  <h3 className="font-serif text-lg font-bold text-[#1f1b18] mt-2">
-                    플래닛의 새학기 (The New Semester)
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-[#181512] mt-2">
+                    플래닛의 새학기 <span className="text-sm font-normal text-[#7a7167]">The New Semester</span>
                   </h3>
-                  <div className="text-xs text-[#666] flex items-center space-x-1 mt-1">
-                    <Clock className="w-3.5 h-3.5" />
-                    <span>10:00 ~ 17:00 (공간나인 강남점)</span>
+                  <div className="text-xs text-[#6b6258] flex items-center space-x-1.5 mt-1.5 font-sans">
+                    <Clock className="w-3.5 h-3.5 text-[#9e242b]" />
+                    <span>10:00 ~ 17:00 · 공간나인 강남점</span>
                   </div>
                 </div>
 
-                <div className="space-y-3 text-xs font-serif">
-                  <div className="p-3 bg-[#f8f6f0] rounded-lg border border-[#e8e4dc]">
-                    <div className="font-bold text-[#b82828]">1교시 (10:00 ~ 10:30) • 등교 및 자리배치</div>
-                    <p className="text-[#666] text-[11px] mt-0.5">
+                <div className="space-y-3 text-xs font-sans">
+                  <div className="p-3.5 bg-[#faf8f4] rounded-xl border border-[#ece6da] border-l-2 border-l-[#9e242b]">
+                    <div className="font-semibold text-[#9e242b] tabular-nums">1교시 (10:00 ~ 10:30) · 등교 및 자리배치</div>
+                    <p className="text-[#5c544b] text-xs mt-1 leading-relaxed">
                       명찰 및 웰컴 북마크 수령, 추억의 교실 자리뽑기 프로그램으로 조별 책상 착석
                     </p>
                   </div>
 
-                  <div className="p-3 bg-[#f8f6f0] rounded-lg border border-[#e8e4dc]">
-                    <div className="font-bold text-[#1f1b18]">2교시 (10:30 ~ 12:30) • 아카이브 회고 & 북 스피치</div>
-                    <p className="text-[#666] text-[11px] mt-0.5">
-                      올 한 해 함께 읽은 도서 회고, 학우별 '올해의 인생 문장' 1분 릴레이 스피치
+                  <div className="p-3.5 bg-[#faf8f4] rounded-xl border border-[#ece6da]">
+                    <div className="font-semibold text-[#1f1b18] tabular-nums">2교시 (10:30 ~ 12:30) · 아카이브 회고 & 북 스피치</div>
+                    <p className="text-[#5c544b] text-xs mt-1 leading-relaxed">
+                      올 한 해 함께 읽은 도서 회고, 학우별 ‘올해의 인생 문장’ 1분 릴레이 스피치
                     </p>
                   </div>
 
-                  <div className="p-3 bg-[#f8f6f0] rounded-lg border border-[#e8e4dc]">
-                    <div className="font-bold text-[#b82828]">3교시 (12:30 ~ 15:00) • 블라인드 책 선물 교환회</div>
-                    <p className="text-[#666] text-[11px] mt-0.5">
+                  <div className="p-3.5 bg-[#faf8f4] rounded-xl border border-[#ece6da] border-l-2 border-l-[#9e242b]">
+                    <div className="font-semibold text-[#9e242b] tabular-nums">3교시 (12:30 ~ 15:00) · 블라인드 책 선물 교환회</div>
+                    <p className="text-[#5c544b] text-xs mt-1 leading-relaxed">
                       포장된 책과 정성 담긴 추천 편지를 무작위로 교환하는 플래닛 연말 시그니처 행사
                     </p>
                   </div>
 
-                  <div className="p-3 bg-[#f8f6f0] rounded-lg border border-[#e8e4dc]">
-                    <div className="font-bold text-[#1f1b18]">4교시 (15:00 ~ 17:00) • 2026 명예의 전당 어워즈</div>
-                    <p className="text-[#666] text-[11px] mt-0.5">
+                  <div className="p-3.5 bg-[#faf8f4] rounded-xl border border-[#ece6da]">
+                    <div className="font-semibold text-[#1f1b18] tabular-nums">4교시 (15:00 ~ 17:00) · 2026 명예의 전당 어워즈</div>
+                    <p className="text-[#5c544b] text-xs mt-1 leading-relaxed">
                       다독상, 토론상, 다정한 플래닛상 시상 및 1부 단체 기념 촬영
                     </p>
                   </div>
@@ -506,45 +515,45 @@ export const OfficialInvitation: React.FC<OfficialInvitationProps> = ({
               </div>
 
               {/* 2부 수학여행 */}
-              <div className="p-5 rounded-xl border border-[#e0dad0] bg-white shadow-md space-y-4">
-                <div className="border-b border-[#eee] pb-3">
-                  <span className="px-2 py-0.5 rounded bg-[#2e5238] text-white text-[11px] font-bold font-serif">
+              <div className="p-6 rounded-2xl border border-[#e3ddd1] bg-white shadow-xs space-y-5">
+                <div className="border-b border-[#efeae0] pb-4">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#2e5238]/10 text-[#2e5238] text-[11px] font-semibold font-sans">
                     2부 애프터 모임
                   </span>
-                  <h3 className="font-serif text-lg font-bold text-[#1f1b18] mt-2">
-                    플래닛의 수학여행 (School Trip)
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-[#181512] mt-2">
+                    플래닛의 수학여행 <span className="text-sm font-normal text-[#7a7167]">School Trip</span>
                   </h3>
-                  <div className="text-xs text-[#666] flex items-center space-x-1 mt-1">
-                    <Clock className="w-3.5 h-3.5" />
-                    <span>18:00 ~ LATE (강남 프라이빗 파티룸)</span>
+                  <div className="text-xs text-[#6b6258] flex items-center space-x-1.5 mt-1.5 font-sans">
+                    <Clock className="w-3.5 h-3.5 text-[#2e5238]" />
+                    <span>18:00 ~ LATE · 포켓데이라운지</span>
                   </div>
                 </div>
 
-                <div className="space-y-3 text-xs font-serif">
-                  <div className="p-3 bg-[#f8f6f0] rounded-lg border border-[#e8e4dc]">
-                    <div className="font-bold text-[#2e5238]">18:00 ~ 19:00 • 숙소 체크인 & 웰컴 드링크</div>
-                    <p className="text-[#666] text-[11px] mt-0.5">
+                <div className="space-y-3 text-xs font-sans">
+                  <div className="p-3.5 bg-[#faf8f4] rounded-xl border border-[#ece6da] border-l-2 border-l-[#2e5238]">
+                    <div className="font-semibold text-[#2e5238] tabular-nums">18:00 ~ 19:00 · 숙소 체크인 & 웰컴 드링크</div>
+                    <p className="text-[#5c544b] text-xs mt-1 leading-relaxed">
                       파티룸 이동 및 체크인, 웰컴 음료와 함께하는 수학여행 분위기 환담
                     </p>
                   </div>
 
-                  <div className="p-3 bg-[#f8f6f0] rounded-lg border border-[#e8e4dc]">
-                    <div className="font-bold text-[#1f1b18]">19:00 ~ 20:30 • 추억의 야간 살롱 토크</div>
-                    <p className="text-[#666] text-[11px] mt-0.5">
-                      핑거푸드와 간식을 나누며 편안한 옷(파자마/이지웨어)으로 이어지는 깊은 대화
+                  <div className="p-3.5 bg-[#faf8f4] rounded-xl border border-[#ece6da]">
+                    <div className="font-semibold text-[#1f1b18] tabular-nums">19:00 ~ 20:30 · 추억의 야간 살롱 토크</div>
+                    <p className="text-[#5c544b] text-xs mt-1 leading-relaxed">
+                      핑거푸드와 간식을 나누며 편안한 복장으로 이어지는 깊은 대화
                     </p>
                   </div>
 
-                  <div className="p-3 bg-[#f8f6f0] rounded-lg border border-[#e8e4dc]">
-                    <div className="font-bold text-[#2e5238]">20:30 ~ 21:30 • 베스트 학우 룩 선출식</div>
-                    <p className="text-[#666] text-[11px] mt-0.5">
-                      가장 멋진 스쿨룩/프레피 룩을 선보인 학우에게 특별 기념품 증정
+                  <div className="p-3.5 bg-[#faf8f4] rounded-xl border border-[#ece6da] border-l-2 border-l-[#2e5238]">
+                    <div className="font-semibold text-[#2e5238] tabular-nums">20:30 ~ 21:30 · 베스트 학우 룩 선출식</div>
+                    <p className="text-[#5c544b] text-xs mt-1 leading-relaxed">
+                      가장 멋진 스쿨룩·프레피 룩을 선보인 학우에게 특별 기념품 증정
                     </p>
                   </div>
 
-                  <div className="p-3 bg-[#f8f6f0] rounded-lg border border-[#e8e4dc]">
-                    <div className="font-bold text-[#1f1b18]">21:30 ~ LATE • 심야 북토크 & 보드게임</div>
-                    <p className="text-[#666] text-[11px] mt-0.5">
+                  <div className="p-3.5 bg-[#faf8f4] rounded-xl border border-[#ece6da]">
+                    <div className="font-semibold text-[#1f1b18] tabular-nums">21:30 ~ LATE · 심야 북토크 & 보드게임</div>
+                    <p className="text-[#5c544b] text-xs mt-1 leading-relaxed">
                       밤새 도란도란 이어지는 자유로운 친교와 심야 책 이야기
                     </p>
                   </div>
@@ -556,7 +565,7 @@ export const OfficialInvitation: React.FC<OfficialInvitationProps> = ({
             <div className="text-center pt-2">
               <button
                 onClick={() => setActiveTab('rsvp')}
-                className="px-6 py-2.5 rounded bg-[#b82828] hover:bg-[#961e1e] text-white font-serif font-bold text-sm shadow inline-flex items-center space-x-2"
+                className="px-6 py-3 rounded-xl bg-[#9e242b] hover:bg-[#831d23] text-white font-sans font-semibold text-sm shadow-sm inline-flex items-center space-x-2 transition-all"
               >
                 <span>가정통신문 회신서 작성하러 가기</span>
                 <ChevronRight className="w-4 h-4" />
@@ -570,59 +579,71 @@ export const OfficialInvitation: React.FC<OfficialInvitationProps> = ({
         {/* TAB 3: 드레스 코드 룩북 (컨셉제안3 프레피 룩에 긱 시크 한 방울) */}
         {/* ========================================================= */}
         {activeTab === 'lookbook' && (
-          <div className="space-y-6 animate-fadeIn">
+          <div className="space-y-7 animate-fadeIn">
             
-            <div className="text-center space-y-1 mb-4">
-              <h2 className="font-serif text-2xl font-bold text-[#1f1b18]">
-                드레스 코드 안내: 프레피 룩에 긱 시크 한 방울
+            <div className="text-center space-y-1.5 mb-2">
+              <p className="text-[11px] font-mono tracking-[0.2em] text-[#8a7f71] uppercase">
+                Dress Code Guide
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#181512] tracking-tight">
+                프레피 룩에 긱 시크 한 방울
               </h2>
-              <p className="text-xs font-serif text-[#666]">
-                교복을 연상시키는 단정한 프레피 스타일에 긱 시크 안경을 더한 추천 코디입니다.
+              <p className="text-xs sm:text-sm font-sans text-[#6b6258]">
+                교복을 연상시키는 단정한 프레피 스타일에 지적인 안경 포인트를 더한 추천 코디입니다.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               
-              <div className="p-4 rounded-xl border border-[#e0dad0] bg-white shadow-md space-y-3">
-                <div className="w-10 h-10 rounded-full border border-[#d8d3c7] bg-[#f0ece1] flex items-center justify-center text-[#b82828]">
-                  <Bookmark className="w-5 h-5" />
+              <div className="p-6 rounded-2xl border border-[#e3ddd1] bg-white shadow-xs space-y-3.5 transition-transform hover:-translate-y-0.5">
+                <div className="flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-xl border border-[#e5dfd3] bg-[#faf8f4] flex items-center justify-center text-[#9e242b]">
+                    <Bookmark className="w-5 h-5" />
+                  </div>
+                  <span className="text-[10px] font-mono font-semibold text-[#8a7f71] tracking-wider">STYLE 01</span>
                 </div>
-                <h4 className="font-serif font-bold text-sm text-[#1f1b18]">1. 교복 감성 블레이저 & 니트</h4>
-                <p className="text-xs text-[#555] font-serif leading-relaxed">
-                  네이비/차콜/베이지 블레이저, 케이블 니트 베스트, 단정한 화이트 셔츠와 플리츠 스커트 또는 치노 팬츠.
+                <h4 className="font-serif font-bold text-base text-[#181512]">교복 감성 블레이저 & 니트</h4>
+                <p className="text-xs text-[#5c544b] font-sans leading-relaxed">
+                  네이비·차콜·베이지 블레이저, 케이블 니트 베스트, 단정한 화이트 셔츠와 플리츠 스커트 또는 치노 팬츠를 추천합니다.
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl border border-[#e0dad0] bg-white shadow-md space-y-3">
-                <div className="w-10 h-10 rounded-full border border-[#d8d3c7] bg-[#f0ece1] flex items-center justify-center text-[#b82828]">
-                  <Glasses className="w-5 h-5" />
+              <div className="p-6 rounded-2xl border border-[#e3ddd1] bg-white shadow-xs space-y-3.5 transition-transform hover:-translate-y-0.5">
+                <div className="flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-xl border border-[#e5dfd3] bg-[#faf8f4] flex items-center justify-center text-[#9e242b]">
+                    <Glasses className="w-5 h-5" />
+                  </div>
+                  <span className="text-[10px] font-mono font-semibold text-[#8a7f71] tracking-wider">STYLE 02</span>
                 </div>
-                <h4 className="font-serif font-bold text-sm text-[#1f1b18]">2. 긱 시크 뿔테 & 만년필</h4>
-                <p className="text-xs text-[#555] font-serif leading-relaxed">
-                  볼드한 블랙/브라운 뿔테 안경 또는 클래식 오벌 메탈 안경, 상의 포켓에 꽂힌 만년필 한 자루.
+                <h4 className="font-serif font-bold text-base text-[#181512]">긱 시크 뿔테 & 만년필</h4>
+                <p className="text-xs text-[#5c544b] font-sans leading-relaxed">
+                  볼드한 블랙·브라운 뿔테 안경이나 클래식 오벌 메탈 안경, 상의 포켓에 꽂힌 만년필 한 자루로 위트를 더해보세요.
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl border border-[#e0dad0] bg-white shadow-md space-y-3">
-                <div className="w-10 h-10 rounded-full border border-[#d8d3c7] bg-[#f0ece1] flex items-center justify-center text-[#b82828]">
-                  <BookOpen className="w-5 h-5" />
+              <div className="p-6 rounded-2xl border border-[#e3ddd1] bg-white shadow-xs space-y-3.5 transition-transform hover:-translate-y-0.5">
+                <div className="flex items-center justify-between">
+                  <div className="w-10 h-10 rounded-xl border border-[#e5dfd3] bg-[#faf8f4] flex items-center justify-center text-[#2e5238]">
+                    <BookOpen className="w-5 h-5" />
+                  </div>
+                  <span className="text-[10px] font-mono font-semibold text-[#8a7f71] tracking-wider">ESSENTIAL</span>
                 </div>
-                <h4 className="font-serif font-bold text-sm text-[#1f1b18]">3. 선물할 도서 1권 이상</h4>
-                <p className="text-xs text-[#555] font-serif leading-relaxed">
-                  학우에게 선물할 정성스런 도서 1권(추천사 카드 동봉)과 꺾이지 않는 텐션!
+                <h4 className="font-serif font-bold text-base text-[#181512]">선물할 도서 1권 이상</h4>
+                <p className="text-xs text-[#5c544b] font-sans leading-relaxed">
+                  동료 학우에게 선물할 정성스러운 도서 1권(추천사 카드 동봉)과 열린 마음으로 등교해 주세요.
                 </p>
               </div>
 
             </div>
 
-            <div className="p-4 rounded-lg bg-[#f8f6f0] border border-[#e0dad0] text-xs font-serif text-[#666]">
-              * 드레스 코드는 필수가 아닌 <strong>선택 참여</strong>입니다. 소장하고 계신 편안한 셔츠나 니트만 입고 오셔도 대환영입니다!
+            <div className="p-4 rounded-xl bg-white border border-[#e3ddd1] text-xs font-sans text-[#5c544b] text-center">
+              드레스 코드는 필수가 아닌 <strong className="text-[#1f1b18]">선택 참여</strong>입니다. 소장하고 계신 편안한 셔츠나 니트만 입고 오셔도 환영합니다.
             </div>
 
             <div className="text-center pt-2">
               <button
                 onClick={() => setActiveTab('rsvp')}
-                className="px-6 py-2.5 rounded bg-[#b82828] hover:bg-[#961e1e] text-white font-serif font-bold text-sm shadow inline-flex items-center space-x-2"
+                className="px-6 py-3 rounded-xl bg-[#9e242b] hover:bg-[#831d23] text-white font-sans font-semibold text-sm shadow-sm inline-flex items-center space-x-2 transition-all"
               >
                 <span>가정통신문 회신서 작성하기</span>
                 <ChevronRight className="w-4 h-4" />
@@ -772,17 +793,19 @@ export const OfficialInvitation: React.FC<OfficialInvitationProps> = ({
       )}
 
       {/* 푸터 (데이터 출처·이용 조건·갱신일·보안 처리 명시) */}
-      <footer className="mt-12 py-6 border-t border-[#e8e4dc] text-center text-xs text-[#777] font-serif space-y-2.5">
-        <p>© 2026 플래닛 독서학교 (PLANET since 2017). All Rights Reserved.</p>
-        <p className="text-[10px] text-[#888]">
-          가정통신문 제2026-1호 • 플래닛 여러분을 위한 설레는 새학기와 추억의 수학여행
-        </p>
-        <div className="max-w-xl mx-auto bg-[#f8f6f0] border border-[#e5e0d4] rounded-lg px-3 py-2 text-[10px] text-[#555] leading-relaxed text-left sm:text-center">
+      <footer className="mt-12 py-8 border-t border-[#e5dfd3] bg-[#f7f4ec]/60 text-center text-xs text-[#6b6258] font-sans space-y-3 px-3">
+        <div className="space-y-1">
+          <p className="font-serif font-semibold text-[#3a332d]">© 2026 플래닛 독서학교 (PLANET since 2017). All Rights Reserved.</p>
+          <p className="text-[11px] text-[#8a7f71]">
+            가정통신문 제2026-1호 · 플래닛 여러분을 위한 설레는 새학기와 추억의 수학여행
+          </p>
+        </div>
+        <div className="max-w-xl mx-auto bg-white/80 border border-[#e5dfd3] rounded-xl px-4 py-3 text-[11px] text-[#5c544b] leading-relaxed text-left sm:text-center space-y-1">
           <p>
-            <strong>데이터 출처 및 갱신일:</strong> 플래닛 독서학교 Google Sheets 실시간 연동 DB (<code className="font-mono">gid=1206999111</code>) 및 로컬 스토리지 · 최근 갱신일: <strong>2026-10-19</strong>
+            <strong className="text-[#2c2620]">데이터 출처 및 갱신일:</strong> 플래닛 독서학교 Google Sheets 실시간 연동 DB (gid=1206999111) 및 로컬 스토리지 · 최근 갱신일: <strong>2026-10-19</strong>
           </p>
           <p>
-            <strong>이용 조건 및 보안 처리:</strong> 참석 확인·좌석 배정·정산 목적으로만 최소한의 정보를 활용하며, 연락처 마스킹(<code className="font-mono">010-****-1234</code>) 및 <code className="font-mono">GitHub Secrets</code> 인증키 분리로 개인정보를 보호합니다.
+            <strong className="text-[#2c2620]">이용 조건 및 보안 처리:</strong> 참석 확인·좌석 배정·정산 목적으로만 최소한의 정보를 활용하며, 연락처 마스킹(010-****-1234) 및 GitHub Secrets 인증키 분리로 개인정보를 보호합니다.
           </p>
         </div>
         <div className="pt-1 flex flex-wrap items-center justify-center gap-2">
@@ -790,9 +813,9 @@ export const OfficialInvitation: React.FC<OfficialInvitationProps> = ({
             <button
               type="button"
               onClick={onGoToSettlement}
-              className="inline-flex items-center space-x-1 px-3 py-1 rounded-full border border-[#d8d3c7] bg-white hover:bg-[#ede8dc] text-[11px] text-[#444] transition-all shadow-xs"
+              className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full border border-[#ddd5c7] bg-white hover:bg-[#f0ece2] text-[11px] font-medium text-[#3a332d] transition-all shadow-2xs"
             >
-              <span>🧾 학생회비 투명 정산 보고서 열람</span>
+              <span>학생회비 투명 정산 보고서 열람</span>
             </button>
           )}
         </div>

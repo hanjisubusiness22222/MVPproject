@@ -200,29 +200,29 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const totalPaidFee = records.filter(r => r.paymentStatus === '입금 완료').reduce((sum, r) => sum + r.fee, 0);
 
   return (
-    <div className="min-h-screen bg-[#fcfbf9] text-[#1f1b18] font-sans pb-16">
+    <div className="min-h-screen bg-[#faf8f4] text-[#1f1b18] font-sans pb-16">
       
       {/* 헤더 */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#e8e4dc] px-3 sm:px-6 py-2.5 sm:py-3 shadow-sm">
+      <header className="sticky top-0 z-40 bg-[#fcfbf8]/92 backdrop-blur-md border-b border-[#e5dfd3] px-3 sm:px-6 py-3 shadow-[0_4px_20px_-10px_rgba(31,27,24,0.08)]">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           
           <div className="flex items-center space-x-2.5 sm:space-x-3">
             <button
               onClick={onBack}
-              className="p-1 sm:p-1.5 rounded-lg border border-[#d8d3c7] bg-[#f8f6f0] hover:bg-[#ede8dc] text-[#1f1b18] text-xs font-serif flex items-center space-x-1 shadow-sm flex-shrink-0"
+              className="px-2.5 py-1.5 rounded-full border border-[#ddd5c7] bg-white hover:bg-[#f0ece2] text-[#3a332d] text-xs font-sans font-medium flex items-center space-x-1.5 shadow-2xs flex-shrink-0 transition-colors"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
+              <ArrowLeft className="w-3.5 h-3.5 text-[#6b6258]" />
               <span>메인으로</span>
             </button>
 
-            <div className="flex items-center space-x-2 min-w-0">
-              <img src={planetLogo} alt="플래닛" className="w-7 h-7 sm:w-8 sm:h-8 object-contain rounded bg-white border border-[#e5e0d8] p-0.5 shadow-sm flex-shrink-0" />
+            <div className="flex items-center space-x-2.5 min-w-0">
+              <img src={planetLogo} alt="플래닛" className="w-8 h-8 object-contain rounded-lg bg-white border border-[#e5dfd3] p-0.5 shadow-2xs flex-shrink-0" />
               <div className="min-w-0">
-                <h1 className="text-xs sm:text-sm font-serif font-bold text-[#1f1b18] flex items-center space-x-1.5">
+                <h1 className="text-xs sm:text-sm font-serif font-bold text-[#181512] flex items-center space-x-1.5">
                   <span className="truncate">행정 대시보드</span>
-                  <span className="text-[9px] sm:text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#2e5238] text-white whitespace-nowrap">관리자</span>
+                  <span className="text-[10px] font-sans font-medium px-2 py-0.5 rounded-full bg-[#2e5238]/10 text-[#2e5238] whitespace-nowrap">관리자</span>
                 </h1>
-                <p className="text-[9px] sm:text-[10px] text-[#666] font-serif truncate">2026 플래닛 독서학교 연말모임 통합 행정 시스템</p>
+                <p className="text-[10px] text-[#7a7167] font-sans truncate">2026 플래닛 독서학교 연말모임 통합 행정 시스템</p>
               </div>
             </div>
           </div>
@@ -231,35 +231,35 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             {onGoToSettlement && (
               <button
                 onClick={onGoToSettlement}
-                className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded text-[11px] sm:text-xs font-serif border border-[#c29b38] bg-[#fbf7ee] text-[#8c6b1b] hover:bg-[#f3ecdb] flex items-center space-x-1 shadow-sm transition-all"
+                className="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-sans font-medium border border-[#d9c48c] bg-[#fdfaf2] text-[#7d5e14] hover:bg-[#f6eedb] flex items-center space-x-1 shadow-2xs transition-all"
               >
-                <span>🧾 결산 보고서</span>
+                <span>결산 보고서</span>
               </button>
             )}
 
             {onGoToPrint && (
               <button
                 onClick={onGoToPrint}
-                className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded text-[11px] sm:text-xs font-serif border border-[#b82828] bg-[#fff5f5] text-[#b82828] hover:bg-[#ffe8e8] flex items-center space-x-1 shadow-sm transition-all"
+                className="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-sans font-medium border border-[#e5c2c4] bg-[#fff8f8] text-[#9e242b] hover:bg-[#feeeee] flex items-center space-x-1.5 shadow-2xs transition-all"
               >
-                <Printer className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                <Printer className="w-3.5 h-3.5" />
                 <span>학생증 인쇄</span>
               </button>
             )}
 
             <button
               onClick={onGoToSeat}
-              className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded text-[11px] sm:text-xs font-serif border border-[#1f1b18] bg-[#1f1b18] text-white hover:bg-[#333] flex items-center space-x-1 shadow-sm transition-all"
+              className="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-sans font-medium border border-[#2c2620] bg-[#2c2620] text-white hover:bg-[#181512] flex items-center space-x-1.5 shadow-2xs transition-all"
             >
-              <Users className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+              <Users className="w-3.5 h-3.5" />
               <span>자리 배치</span>
             </button>
 
             <button
               onClick={handleExportCsv}
-              className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded text-[11px] sm:text-xs font-serif border border-[#2e5238] bg-[#2e5238] text-white hover:bg-[#23402c] flex items-center space-x-1 shadow-sm transition-all"
+              className="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-sans font-medium border border-[#2e5238] bg-[#2e5238] text-white hover:bg-[#23402c] flex items-center space-x-1.5 shadow-2xs transition-all"
             >
-              <Download className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+              <Download className="w-3.5 h-3.5" />
               <span>명단 CSV</span>
             </button>
           </div>
@@ -268,30 +268,30 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       </header>
 
       {/* 메인 통계 & 리스트 */}
-      <main className="max-w-6xl mx-auto px-2.5 sm:px-4 py-4 sm:py-8 pb-24 sm:pb-16 space-y-5 sm:space-y-6">
+      <main className="max-w-6xl mx-auto px-3 sm:px-5 py-5 sm:py-8 pb-28 sm:pb-16 space-y-6">
 
         {/* 구글 스프레드시트 실시간 연동 상태 바 (로딩 / 정상 / 오류 상태 안내 및 aria-live 적용) */}
         <div
           role="status"
           aria-live="polite"
-          className={`rounded-xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs border ${
+          className={`rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs border ${
             syncError
               ? 'bg-[#fff5f5] border-[#f5bcbc]'
               : isSyncing
                 ? 'bg-[#fffbeb] border-[#fde68a]'
-                : 'bg-[#f0f7f2] border-[#b8d8be]'
+                : 'bg-white border-[#d6e8da]'
           }`}
         >
           <div className="space-y-1">
             {isSyncing ? (
-              <div className="flex items-center space-x-2 text-xs sm:text-sm font-serif font-bold text-[#92400e]">
+              <div className="flex items-center space-x-2 text-xs sm:text-sm font-sans font-semibold text-[#92400e]">
                 <RefreshCw className="w-4 h-4 animate-spin text-[#d97706] flex-shrink-0" />
                 <span>[로딩 상태] 구글 시트 및 로컬 저장소에서 신청자 명단을 불러오는 중입니다...</span>
               </div>
             ) : syncError ? (
-              <div className="space-y-1 text-xs font-serif">
-                <div className="font-bold text-[#b82828] flex items-center space-x-1.5">
-                  <span>⚠️ [오류 상태] 구글 시트 보안 서버 동기화 실패</span>
+              <div className="space-y-1 text-xs font-sans">
+                <div className="font-bold text-[#9e242b] flex items-center space-x-1.5">
+                  <span>[오류 상태] 구글 시트 보안 서버 동기화 실패</span>
                 </div>
                 <p className="text-[11px] text-[#7f1d1d]">
                   <strong>• 이유:</strong> {syncError.reason}
@@ -302,11 +302,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               </div>
             ) : (
               <>
-                <div className="flex items-center space-x-2 text-xs sm:text-sm font-serif font-bold text-[#1f3d27]">
+                <div className="flex items-center space-x-2 text-xs sm:text-sm font-sans font-semibold text-[#1f3d27]">
                   <CheckCircle2 className="w-4 h-4 text-[#2e5238] flex-shrink-0" />
                   <span>[정상 상태] 관리자 인증 완료 · 신청자 명단 실시간 연동 중</span>
                 </div>
-                <p className="text-[11px] text-[#3c6347] font-sans">
+                <p className="text-[11px] text-[#5c6b60] font-sans pl-6">
                   구글 시트 실시간 데이터 {sheetRowCount}건 수신 완료 {lastSyncedAt ? `(최근 갱신: ${lastSyncedAt})` : ''}
                 </p>
               </>
@@ -318,7 +318,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               type="button"
               onClick={() => handleSyncFromGoogleSheet(false)}
               disabled={isSyncing}
-              className="px-3 py-1.5 rounded-lg bg-white hover:bg-[#e6f2e9] border border-[#2e5238] text-[#2e5238] text-xs font-serif font-bold flex items-center space-x-1.5 transition-all shadow-xs disabled:opacity-50"
+              className="px-3 py-1.5 rounded-xl bg-[#2e5238]/10 hover:bg-[#2e5238]/18 border border-[#2e5238]/30 text-[#2e5238] text-xs font-sans font-semibold flex items-center space-x-1.5 transition-all disabled:opacity-50"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
               <span>{isSyncing ? '동기화 중...' : '보안 서버 새로고침'}</span>
@@ -328,7 +328,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               type="button"
               onClick={handleClearLocalCache}
               disabled={isSyncing}
-              className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#f5f2eb] border border-[#ccc] text-[#555] text-[11px] font-serif flex items-center space-x-1 transition-all"
+              className="px-3 py-1.5 rounded-xl bg-[#faf8f4] hover:bg-[#f0ece2] border border-[#ddd5c7] text-[#5c544b] text-[11px] font-sans font-medium flex items-center space-x-1 transition-all"
               title="브라우저에 임시 저장된 테스트 신청 내역을 비웁니다"
             >
               <Trash2 className="w-3 h-3" />
@@ -339,7 +339,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               type="button"
               onClick={() => handleSyncFromGoogleSheet(true)}
               disabled={isSyncing}
-              className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#fff0f0] border border-[#b82828]/50 text-[#b82828] text-[11px] font-serif flex items-center space-x-1 transition-all"
+              className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#fff5f5] border border-[#e5c2c4] text-[#9e242b] text-[11px] font-sans font-medium flex items-center space-x-1 transition-all"
               title="네트워크 오류 상황의 안내 문구(이유·할 일)를 검증합니다"
             >
               <span>오류 상태 점검</span>
@@ -350,150 +350,150 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         {/* 통계 요약 카드 4종 */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           
-          <div className="bg-white border border-[#e2ddd3] rounded-xl p-4 shadow-sm space-y-1">
-            <div className="flex items-center justify-between text-[#888] text-xs font-serif">
+          <div className="bg-white border border-[#e3ddd1] rounded-2xl p-5 shadow-2xs space-y-1.5">
+            <div className="flex items-center justify-between text-[#7a7167] text-xs font-sans font-medium">
               <span>총 신청자</span>
-              <Users className="w-4 h-4 text-[#b82828]" />
+              <Users className="w-4 h-4 text-[#9e242b]" />
             </div>
-            <div className="text-2xl font-bold font-serif text-[#111]">
-              {totalCount}<span className="text-xs font-normal text-[#666] ml-1">명</span>
+            <div className="text-2xl font-bold font-sans text-[#181512] tabular-nums">
+              {totalCount}<span className="text-xs font-normal text-[#7a7167] ml-1">명</span>
             </div>
-            <div className="text-[10px] text-[#777]">1·2부 세션 누적 접수 인원</div>
+            <div className="text-[11px] text-[#8a7f71]">1·2부 세션 누적 접수 인원</div>
           </div>
 
-          <div className="bg-white border border-[#e2ddd3] rounded-xl p-4 shadow-sm space-y-1">
-            <div className="flex items-center justify-between text-[#888] text-xs font-serif">
+          <div className="bg-white border border-[#e3ddd1] rounded-2xl p-5 shadow-2xs space-y-1.5">
+            <div className="flex items-center justify-between text-[#7a7167] text-xs font-sans font-medium">
               <span>입금 완료</span>
               <CheckCircle2 className="w-4 h-4 text-[#2e5238]" />
             </div>
-            <div className="text-2xl font-bold font-serif text-[#2e5238]">
-              {completedCount}<span className="text-xs font-normal text-[#666] ml-1">명</span>
+            <div className="text-2xl font-bold font-sans text-[#2e5238] tabular-nums">
+              {completedCount}<span className="text-xs font-normal text-[#7a7167] ml-1">명</span>
             </div>
-            <div className="text-[10px] text-[#777]">입금 확인 완료 비율 {totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0}%</div>
+            <div className="text-[11px] text-[#8a7f71] tabular-nums">입금 확인 비율 {totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0}%</div>
           </div>
 
-          <div className="bg-white border border-[#e2ddd3] rounded-xl p-4 shadow-sm space-y-1">
-            <div className="flex items-center justify-between text-[#888] text-xs font-serif">
+          <div className="bg-white border border-[#e3ddd1] rounded-2xl p-5 shadow-2xs space-y-1.5">
+            <div className="flex items-center justify-between text-[#7a7167] text-xs font-sans font-medium">
               <span>입금 대기</span>
-              <Clock className="w-4 h-4 text-[#dfc27d]" />
+              <Clock className="w-4 h-4 text-[#c29b38]" />
             </div>
-            <div className="text-2xl font-bold font-serif text-[#b82828]">
-              {pendingCount}<span className="text-xs font-normal text-[#666] ml-1">명</span>
+            <div className="text-2xl font-bold font-sans text-[#9e242b] tabular-nums">
+              {pendingCount}<span className="text-xs font-normal text-[#7a7167] ml-1">명</span>
             </div>
-            <div className="text-[10px] text-[#777]">미입금자 공지 안내 필요</div>
+            <div className="text-[11px] text-[#8a7f71]">미입금자 공지 안내 필요</div>
           </div>
 
-          <div className="bg-white border border-[#e2ddd3] rounded-xl p-4 shadow-sm space-y-1">
-            <div className="flex items-center justify-between text-[#888] text-xs font-serif">
+          <div className="bg-white border border-[#e3ddd1] rounded-2xl p-5 shadow-2xs space-y-1.5">
+            <div className="flex items-center justify-between text-[#7a7167] text-xs font-sans font-medium">
               <span>회비 수납 현황</span>
               <DollarSign className="w-4 h-4 text-[#2e5238]" />
             </div>
-            <div className="text-xl font-bold font-mono text-[#111]">
-              {totalPaidFee.toLocaleString()}<span className="text-xs font-normal text-[#666] ml-1">원</span>
+            <div className="text-xl font-bold font-mono text-[#181512] tabular-nums">
+              {totalPaidFee.toLocaleString()}<span className="text-xs font-sans font-normal text-[#7a7167] ml-1">원</span>
             </div>
-            <div className="text-[10px] text-[#777]">총 예상액: {totalExpectedFee.toLocaleString()}원</div>
+            <div className="text-[11px] text-[#8a7f71] tabular-nums">총 예상액: {totalExpectedFee.toLocaleString()}원</div>
           </div>
 
         </div>
 
         {/* 관리자 주요 업무 메뉴: 자리배치 & 결산보고서 & 학생증 인쇄 */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
           <button
             type="button"
             onClick={onGoToSeat}
-            className="text-left cursor-pointer bg-white hover:bg-[#fbf9f4] border-2 border-[#1f1b18]/20 hover:border-[#1f1b18] rounded-xl p-4 shadow-sm hover:shadow transition-all flex items-center justify-between group"
+            className="text-left cursor-pointer bg-white hover:bg-[#fcfaf6] border border-[#e3ddd1] hover:border-[#2e5238] rounded-2xl p-5 shadow-2xs hover:shadow-sm transition-all flex items-center justify-between group"
           >
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-lg bg-[#2e5238]/10 text-[#2e5238] flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
+            <div className="flex items-center space-x-3.5">
+              <div className="w-10 h-10 rounded-xl bg-[#2e5238]/10 text-[#2e5238] flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
                 <Users className="w-5 h-5" />
               </div>
               <div>
-                <div className="font-serif font-bold text-sm text-[#1f1b18] flex items-center space-x-1.5">
+                <div className="font-serif font-bold text-sm text-[#181512] flex items-center space-x-1.5">
                   <span>추억의 교실 자리배치</span>
-                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#2e5238] text-white">현장용</span>
+                  <span className="text-[10px] font-sans font-semibold px-1.5 py-0.5 rounded-md bg-[#2e5238]/10 text-[#2e5238]">현장용</span>
                 </div>
-                <p className="text-[11px] text-[#666] font-serif mt-0.5">
+                <p className="text-[11px] text-[#6b6258] font-sans mt-0.5">
                   1~8분단 좌석 배정 및 빔프로젝터 셔플
                 </p>
               </div>
             </div>
-            <span className="text-xs text-[#2e5238] font-serif font-bold group-hover:translate-x-1 transition-transform shrink-0 ml-2">이동 →</span>
+            <span className="text-xs text-[#2e5238] font-sans font-semibold group-hover:translate-x-1 transition-transform shrink-0 ml-2">→</span>
           </button>
 
           <button
             type="button"
             onClick={onGoToSettlement}
-            className="text-left cursor-pointer bg-white hover:bg-[#fbf9f4] border-2 border-[#c29b38]/30 hover:border-[#c29b38] rounded-xl p-4 shadow-sm hover:shadow transition-all flex items-center justify-between group"
+            className="text-left cursor-pointer bg-white hover:bg-[#fcfaf6] border border-[#e3ddd1] hover:border-[#c29b38] rounded-2xl p-5 shadow-2xs hover:shadow-sm transition-all flex items-center justify-between group"
           >
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-lg bg-[#c29b38]/10 text-[#8c6b1b] flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
+            <div className="flex items-center space-x-3.5">
+              <div className="w-10 h-10 rounded-xl bg-[#c29b38]/12 text-[#8c6b1b] flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
                 <Receipt className="w-5 h-5" />
               </div>
               <div>
-                <div className="font-serif font-bold text-sm text-[#1f1b18] flex items-center space-x-1.5">
+                <div className="font-serif font-bold text-sm text-[#181512] flex items-center space-x-1.5">
                   <span>정산 보고서</span>
-                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#c29b38] text-white">결산</span>
+                  <span className="text-[10px] font-sans font-semibold px-1.5 py-0.5 rounded-md bg-[#c29b38]/15 text-[#8c6b1b]">결산</span>
                 </div>
-                <p className="text-[11px] text-[#666] font-serif mt-0.5">
-                  회비 수입/실비 지출 내역 및 실물 영수증 확인
+                <p className="text-[11px] text-[#6b6258] font-sans mt-0.5">
+                  회비 수입·실비 지출 내역 및 영수증 확인
                 </p>
               </div>
             </div>
-            <span className="text-xs text-[#8c6b1b] font-serif font-bold group-hover:translate-x-1 transition-transform shrink-0 ml-2">이동 →</span>
+            <span className="text-xs text-[#8c6b1b] font-sans font-semibold group-hover:translate-x-1 transition-transform shrink-0 ml-2">→</span>
           </button>
 
           {onGoToPrint && (
             <button
               type="button"
               onClick={onGoToPrint}
-              className="text-left cursor-pointer bg-white hover:bg-[#fff9f9] border-2 border-[#b82828]/25 hover:border-[#b82828] rounded-xl p-4 shadow-sm hover:shadow transition-all flex items-center justify-between group"
+              className="text-left cursor-pointer bg-white hover:bg-[#fffafa] border border-[#e3ddd1] hover:border-[#9e242b] rounded-2xl p-5 shadow-2xs hover:shadow-sm transition-all flex items-center justify-between group"
             >
-              <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-lg bg-[#b82828]/10 text-[#b82828] flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
+              <div className="flex items-center space-x-3.5">
+                <div className="w-10 h-10 rounded-xl bg-[#9e242b]/10 text-[#9e242b] flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
                   <Printer className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="font-serif font-bold text-sm text-[#1f1b18] flex items-center space-x-1.5">
+                  <div className="font-serif font-bold text-sm text-[#181512] flex items-center space-x-1.5">
                     <span>학생증 인쇄</span>
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#b82828] text-white">조판기</span>
+                    <span className="text-[10px] font-sans font-semibold px-1.5 py-0.5 rounded-md bg-[#9e242b]/10 text-[#9e242b]">조판기</span>
                   </div>
-                  <p className="text-[11px] text-[#666] font-serif mt-0.5">
+                  <p className="text-[11px] text-[#6b6258] font-sans mt-0.5">
                     교무실 A4 8구 학생증 일괄 조판 및 인쇄
                   </p>
                 </div>
               </div>
-              <span className="text-xs text-[#b82828] font-serif font-bold group-hover:translate-x-1 transition-transform shrink-0 ml-2">이동 →</span>
+              <span className="text-xs text-[#9e242b] font-sans font-semibold group-hover:translate-x-1 transition-transform shrink-0 ml-2">→</span>
             </button>
           )}
         </div>
 
         {/* 필터 및 검색 바 */}
-        <div className="bg-white border border-[#e2ddd3] rounded-xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div className="bg-white border border-[#e3ddd1] rounded-2xl p-4 shadow-2xs flex flex-wrap items-center justify-between gap-3">
           
           <div className="flex items-center space-x-2 flex-1 min-w-[240px]">
-            <Search className="w-4 h-4 text-[#888]" />
+            <Search className="w-4 h-4 text-[#8a7f71]" />
             <input 
               type="text" 
               aria-label="신청자 이름, 전화번호, 도서 제목 검색"
               placeholder="이름, 전화번호, 도서 제목 검색..." 
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
-              className="w-full text-xs font-serif border border-[#ccc] rounded px-3 py-1.5 focus:border-[#b82828]"
+              className="w-full text-xs font-sans border border-[#ddd5c7] bg-[#faf8f4] focus:bg-white rounded-xl px-3 py-2 focus:border-[#9e242b] outline-none transition-all"
             />
             {searchTerm && (
               <button
                 type="button"
                 onClick={() => setSearchTerm('')}
-                className="px-2 py-1 text-[11px] font-serif bg-[#f3f0e8] hover:bg-[#e5e0d4] rounded text-[#444] whitespace-nowrap"
+                className="px-2.5 py-1.5 text-[11px] font-sans bg-[#f0ece2] hover:bg-[#e5dfd3] rounded-lg text-[#4a423a] whitespace-nowrap"
               >
                 지우기
               </button>
             )}
           </div>
 
-          <div className="flex items-center flex-wrap gap-2 text-xs font-serif">
+          <div className="flex items-center flex-wrap gap-2 text-xs font-sans">
             <span
-              className="px-2.5 py-1.5 rounded border bg-[#f0f7f2] border-[#2e5238] text-[#2e5238] flex items-center space-x-1 font-bold"
+              className="px-2.5 py-1.5 rounded-lg border bg-[#f0f7f2] border-[#b8d8be] text-[#2e5238] flex items-center space-x-1 font-semibold"
               title="관리자 비밀번호 인증 완료 상태입니다"
             >
               <Lock className="w-3.5 h-3.5" />
@@ -504,7 +504,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               aria-label="입금 상태 필터"
               value={statusFilter} 
               onChange={e => setStatusFilter(e.target.value as any)}
-              className="border border-[#ccc] rounded px-2.5 py-1.5 bg-white text-[#333]"
+              className="border border-[#ddd5c7] rounded-xl px-3 py-1.5 bg-[#faf8f4] text-[#2c2620]"
             >
               <option value="all">입금 상태: 전체</option>
               <option value="completed">입금 완료만</option>
@@ -515,7 +515,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               aria-label="참석 세션 필터"
               value={sessionFilter} 
               onChange={e => setSessionFilter(e.target.value as any)}
-              className="border border-[#ccc] rounded px-2.5 py-1.5 bg-white text-[#333]"
+              className="border border-[#ddd5c7] rounded-xl px-3 py-1.5 bg-[#faf8f4] text-[#2c2620]"
             >
               <option value="all">세션: 전체</option>
               <option value="both">1부+2부 전체</option>
@@ -527,7 +527,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         </div>
 
         {/* 신청자 명단 (모바일: 카드형 세로 배치 / 데스크톱: 테이블형) */}
-        <div className="bg-white border-2 border-[#1f1b18] rounded-xl overflow-hidden shadow-lg">
+        <div className="bg-white border border-[#d8d0c1] rounded-2xl overflow-hidden shadow-xs">
           {/* 모바일 375px 대응 카드 뷰 (가로 넘침 없음) */}
           <div className="md:hidden divide-y divide-[#e8e4dc]">
             {filteredRecords.length > 0 ? (
@@ -617,25 +617,25 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
           {/* 데스크톱 테이블 뷰 */}
           <div className="hidden md:block overflow-x-auto">
-            <table className="w-full text-left text-xs font-serif border-collapse">
+            <table className="w-full text-left text-xs font-sans border-collapse">
               <thead>
-                <tr className="bg-[#1f1b18] text-white">
-                  <th className="p-3 font-bold">학번</th>
-                  <th className="p-3 font-bold">성명</th>
-                  <th className="p-3 font-bold">연락처</th>
-                  <th className="p-3 font-bold">참석 세션</th>
-                  <th className="p-3 font-bold">선물 도서 제목</th>
-                  <th className="p-3 font-bold">회비</th>
-                  <th className="p-3 font-bold text-center">입금 여부 (토글)</th>
-                  <th className="p-3 font-bold text-center">관리</th>
+                <tr className="bg-[#f3efe6] text-[#3a332d] border-b border-[#e3ddd1]">
+                  <th className="p-3.5 font-semibold">학번</th>
+                  <th className="p-3.5 font-semibold">성명</th>
+                  <th className="p-3.5 font-semibold">연락처</th>
+                  <th className="p-3.5 font-semibold">참석 세션</th>
+                  <th className="p-3.5 font-semibold">선물 도서 제목</th>
+                  <th className="p-3.5 font-semibold">회비</th>
+                  <th className="p-3.5 font-semibold text-center">입금 여부 (토글)</th>
+                  <th className="p-3.5 font-semibold text-center">관리</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e8e4dc]">
+              <tbody className="divide-y divide-[#efeae0]">
                 {filteredRecords.length > 0 ? (
                   filteredRecords.map((r, idx) => (
-                    <tr key={idx} className="hover:bg-[#fbf9f4] transition-colors">
-                      <td className="p-3 font-mono text-[11px] text-[#666]">{r.studentNumber}</td>
-                      <td className="p-3 font-bold text-sm text-[#111]">
+                    <tr key={idx} className="hover:bg-[#faf8f4] transition-colors">
+                      <td className="p-3.5 font-mono text-[11px] text-[#7a7167] tabular-nums">{r.studentNumber}</td>
+                      <td className="p-3.5 font-semibold text-sm text-[#181512]">
                         <span>{r.name}</span>
                         {r.badge && (
                           <span className="ml-1.5 text-[9px] px-1.5 py-0.5 rounded-full bg-amber-50 border border-amber-300 text-amber-900 font-normal whitespace-nowrap">
@@ -643,38 +643,38 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           </span>
                         )}
                       </td>
-                      <td className="p-3 font-mono text-[#333]">
+                      <td className="p-3.5 font-mono text-[#3a332d] tabular-nums">
                         {r.phone}
                       </td>
-                      <td className="p-3">
-                        <span className="px-2 py-0.5 rounded text-[10px] bg-[#f0ece1] text-[#333] border border-[#d8d3c7]">
+                      <td className="p-3.5">
+                        <span className="px-2.5 py-0.5 rounded-md text-[11px] bg-[#f4f0e6] text-[#3a332d] border border-[#e3ddd1]">
                           {r.session}
                         </span>
                       </td>
-                      <td className="p-3 text-[#555] max-w-xs truncate" title={r.bookTitle}>
+                      <td className="p-3.5 text-[#5c544b] max-w-xs truncate" title={r.bookTitle}>
                         {r.bookTitle || '-'}
                       </td>
-                      <td className="p-3 font-mono font-bold text-[#b82828]">
+                      <td className="p-3.5 font-mono font-bold text-[#9e242b] tabular-nums">
                         {r.fee.toLocaleString()}원
                       </td>
-                      <td className="p-3 text-center">
+                      <td className="p-3.5 text-center">
                         <button
                           type="button"
                           onClick={() => togglePaymentStatus(idx)}
-                          className={`px-3 py-1 rounded-full text-xs font-bold transition-all shadow-sm ${
+                          className={`px-3 py-1 rounded-full text-xs font-semibold transition-all shadow-2xs ${
                             r.paymentStatus === '입금 완료'
                               ? 'bg-[#2e5238] text-white hover:bg-[#23402c]'
-                              : 'bg-[#fceded] text-[#b82828] border border-[#b82828] hover:bg-[#f8dede]'
+                              : 'bg-[#fff5f5] text-[#9e242b] border border-[#e5c2c4] hover:bg-[#fee8e8]'
                           }`}
                         >
-                          {r.paymentStatus === '입금 완료' ? '✓ 입금 완료' : '⌛ 입금 대기'}
+                          {r.paymentStatus === '입금 완료' ? '✓ 입금 완료' : '입금 대기'}
                         </button>
                       </td>
-                      <td className="p-3 text-center">
+                      <td className="p-3.5 text-center">
                         <button
                           type="button"
                           onClick={() => handleDeleteRecord(idx)}
-                          className="p-1 text-[#aaa] hover:text-[#b82828] transition-colors"
+                          className="p-1.5 text-[#a39a8e] hover:text-[#9e242b] transition-colors"
                           title="삭제"
                           aria-label={`${r.name} 신청 기록 삭제`}
                         >
@@ -685,12 +685,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={8} className="p-8 text-center font-serif">
-                      <div role="status" aria-live="polite" className="max-w-md mx-auto space-y-2 bg-[#fbf9f4] border border-[#e2ddd3] rounded-xl p-5">
-                        <div className="text-sm font-bold text-[#b82828]">
-                          📭 [빈 결과 상태] 조건에 일치하는 신청자 명단이 없습니다.
+                    <td colSpan={8} className="p-8 text-center font-sans">
+                      <div role="status" aria-live="polite" className="max-w-md mx-auto space-y-2 bg-[#faf8f4] border border-[#e3ddd1] rounded-2xl p-5">
+                        <div className="text-sm font-bold text-[#9e242b]">
+                          [빈 결과 상태] 조건에 일치하는 신청자 명단이 없습니다.
                         </div>
-                        <p className="text-xs text-[#555] leading-relaxed">
+                        <p className="text-xs text-[#5c544b] leading-relaxed">
                           <strong>• 이유:</strong> 입력하신 검색어({searchTerm ? `'${searchTerm}'` : '없음'}) 또는 선택하신 필터 조건에 해당하는 참가 신청 기록이 존재하지 않습니다.
                         </p>
                         <p className="text-xs text-[#2e5238] leading-relaxed">
@@ -704,7 +704,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               setStatusFilter('all');
                               setSessionFilter('all');
                             }}
-                            className="px-4 py-1.5 rounded-lg bg-[#1f1b18] hover:bg-[#333] text-white text-xs font-bold shadow-xs transition-all"
+                            className="px-4 py-1.5 rounded-xl bg-[#2c2620] hover:bg-[#181512] text-white text-xs font-semibold shadow-2xs transition-all"
                           >
                             검색어 및 필터 전체 초기화
                           </button>
@@ -719,19 +719,19 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         </div>
 
         {/* 데이터 출처 · 이용 조건 · 갱신일 · 개인정보 및 보안 처리 안내 (평가 기준 10점 항목 명시) */}
-        <section aria-label="데이터 출처 및 개인정보 보호 안내" className="bg-white border border-[#e2ddd3] rounded-xl p-4 sm:p-5 shadow-xs text-xs font-serif space-y-2 text-[#444]">
-          <h2 className="font-bold text-[#1f1b18] flex items-center space-x-1.5 text-xs sm:text-sm">
+        <section aria-label="데이터 출처 및 개인정보 보호 안내" className="bg-white border border-[#e3ddd1] rounded-2xl p-5 shadow-2xs text-xs font-sans space-y-2.5 text-[#5c544b]">
+          <h2 className="font-serif font-bold text-[#181512] flex items-center space-x-1.5 text-xs sm:text-sm">
             <ShieldCheck className="w-4 h-4 text-[#2e5238]" />
             <span>데이터 출처 · 이용 조건 · 갱신일 및 개인정보·보안 처리 안내</span>
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px] leading-relaxed">
-            <div>
-              <p><strong>• 데이터 출처:</strong> 플래닛 독서학교 2026 연말모임 비공개 Google Sheets DB (외부 직접 공유 차단, 보안 서버 API 경유) 및 브라우저 캐시</p>
-              <p><strong>• 데이터 갱신일:</strong> 2026-11-05 (페이지 진입 및 새로고침 시 보안 서버 동기화 {lastSyncedAt ? `/ 최근 확인: ${lastSyncedAt}` : ''})</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[11px] leading-relaxed">
+            <div className="space-y-1">
+              <p><strong className="text-[#2c2620]">• 데이터 출처:</strong> 플래닛 독서학교 2026 연말모임 비공개 Google Sheets DB (외부 직접 공유 차단, 보안 서버 API 경유) 및 브라우저 캐시</p>
+              <p><strong className="text-[#2c2620]">• 데이터 갱신일:</strong> 2026-11-05 (페이지 진입 및 새로고침 시 보안 서버 동기화 {lastSyncedAt ? `/ 최근 확인: ${lastSyncedAt}` : ''})</p>
             </div>
-            <div>
-              <p><strong>• 이용 조건 및 개인정보 보호:</strong> 관리자 인증(비밀번호) 후에만 명단을 열람할 수 있으며, 행사 운영 목적으로만 활용합니다.</p>
-              <p><strong>• 인증키 보안 처리:</strong> Google Apps Script 웹훅 URL 및 민감 설정값은 소스코드에 하드코딩하지 않고 <code className="font-mono bg-[#f4f1ea] px-1 rounded">GitHub Secrets</code> / 서버 환경변수로만 관리합니다.</p>
+            <div className="space-y-1">
+              <p><strong className="text-[#2c2620]">• 이용 조건 및 개인정보 보호:</strong> 관리자 인증(비밀번호) 후에만 명단을 열람할 수 있으며, 행사 운영 목적으로만 활용합니다.</p>
+              <p><strong className="text-[#2c2620]">• 인증키 보안 처리:</strong> Google Apps Script 웹훅 URL 및 민감 설정값은 소스코드에 하드코딩하지 않고 GitHub Secrets / 서버 환경변수로만 관리합니다.</p>
             </div>
           </div>
         </section>

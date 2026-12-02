@@ -178,20 +178,22 @@ export const SchoolChatbotModal: React.FC<SchoolChatbotModalProps> = ({ isOpen, 
       <div className="absolute inset-0" onClick={onClose} />
 
       {/* 모달 본체 */}
-      <div className="relative w-full sm:max-w-md h-[90vh] sm:h-[620px] max-h-[92vh] bg-[#fbf9f5] border border-[#d8d1c5] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden text-[#1f1b18] font-sans">
+      <div className="relative w-full sm:max-w-md h-[90vh] sm:h-[620px] max-h-[92vh] bg-[#faf8f4] border border-[#d8d0c1] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden text-[#1f1b18] font-sans">
         
         {/* 상단 헤더: 레트로 교무실 테마 */}
-        <header className="px-4 py-3 bg-[#16231b] text-[#f7f5ed] border-b border-[#2d4233] flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-2">
-            <span className="text-lg">🏫</span>
+        <header className="px-4 py-3.5 bg-[#1c2820] text-[#f7f5ed] border-b border-[#2d4233] flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-xl bg-white/10 text-[#e6cf95] flex items-center justify-center">
+              <Sparkles className="w-4 h-4" />
+            </div>
             <div>
               <h2 className="text-sm font-bold font-serif flex items-center gap-1.5">
-                <span>플래닛 교무실 챗봇 상담소</span>
-                <span className="text-[10px] bg-[#b82828] text-white px-1.5 py-0.2 rounded font-mono font-normal">
+                <span>플래닛 교무실 상담소</span>
+                <span className="text-[10px] bg-[#9e242b] text-white px-1.5 py-0.5 rounded-md font-sans font-medium">
                   AI 조교
                 </span>
               </h2>
-              <p className="text-[10px] text-[#bbb]">
+              <p className="text-[11px] text-[#b8c4bc]">
                 2026 연말모임 「새학기 & 수학여행」 실시간 안내
               </p>
             </div>
@@ -200,17 +202,17 @@ export const SchoolChatbotModal: React.FC<SchoolChatbotModalProps> = ({ isOpen, 
             type="button"
             onClick={onClose}
             aria-label="닫기"
-            className="p-1 rounded-full text-[#bbb] hover:text-white hover:bg-white/10 transition-all"
+            className="p-1.5 rounded-full text-[#b8c4bc] hover:text-white hover:bg-white/10 transition-all"
           >
             <X className="w-5 h-5" />
           </button>
         </header>
 
         {/* 빠른 FAQ 추천 칩 목록 (가로 스크롤) */}
-        <div className="p-2.5 bg-[#f0ecdf] border-b border-[#dfd8ca] shrink-0">
-          <div className="text-[11px] font-bold text-[#5c5448] mb-1.5 flex items-center gap-1">
-            <HelpCircle className="w-3.5 h-3.5 text-[#b82828]" />
-            <span>자주 묻는 질문 빠른 선택:</span>
+        <div className="p-3 bg-[#f2eee5] border-b border-[#e3ddd1] shrink-0">
+          <div className="text-[11px] font-semibold text-[#5c5448] mb-1.5 flex items-center gap-1">
+            <HelpCircle className="w-3.5 h-3.5 text-[#9e242b]" />
+            <span>자주 묻는 질문</span>
           </div>
           <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5">
             {QUICK_FAQS.map((faq, i) => {
@@ -221,9 +223,9 @@ export const SchoolChatbotModal: React.FC<SchoolChatbotModalProps> = ({ isOpen, 
                   type="button"
                   onClick={() => sendMessage(faq.query)}
                   disabled={isLoading}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-white hover:bg-[#fff9f0] border border-[#d1c7b5] hover:border-[#b82828] rounded-full text-[11px] text-[#333] whitespace-nowrap transition-all shadow-2xs disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-[#fcfaf5] border border-[#ddd5c7] hover:border-[#9e242b] rounded-full text-[11px] text-[#2c2620] whitespace-nowrap transition-all shadow-2xs disabled:opacity-50"
                 >
-                  <Icon className="w-3 h-3 text-[#777]" />
+                  <Icon className="w-3 h-3 text-[#7a7167]" />
                   <span>{faq.label}</span>
                 </button>
               );
@@ -232,7 +234,7 @@ export const SchoolChatbotModal: React.FC<SchoolChatbotModalProps> = ({ isOpen, 
         </div>
 
         {/* 대화 영역 (메시지 목록) */}
-        <div className="flex-1 overflow-y-auto p-3.5 space-y-3 bg-[#fbf9f5]">
+        <div className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-[#faf8f4]">
           {messages.map((msg) => (
             <div
               key={msg.id}
@@ -241,17 +243,17 @@ export const SchoolChatbotModal: React.FC<SchoolChatbotModalProps> = ({ isOpen, 
               }`}
             >
               <div
-                className={`max-w-[85%] rounded-xl p-3 text-xs leading-relaxed whitespace-pre-wrap break-words shadow-2xs ${
+                className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-wrap break-words shadow-2xs ${
                   msg.role === 'user'
-                    ? 'bg-[#872033] text-white rounded-br-xs'
+                    ? 'bg-[#8f222a] text-white rounded-br-sm'
                     : msg.isError
-                    ? 'bg-red-50 border border-red-200 text-red-900 rounded-bl-xs'
-                    : 'bg-white border border-[#e2dbce] text-[#222] rounded-bl-xs'
+                    ? 'bg-red-50 border border-red-200 text-red-900 rounded-bl-sm'
+                    : 'bg-white border border-[#e5dfd3] text-[#221e1b] rounded-bl-sm'
                 }`}
               >
                 {msg.content}
               </div>
-              <span className="text-[9px] text-[#999] mt-0.5 px-1 font-mono">
+              <span className="text-[9px] text-[#9c9286] mt-1 px-1 font-mono tabular-nums">
                 {msg.timestamp}
               </span>
             </div>
@@ -260,8 +262,8 @@ export const SchoolChatbotModal: React.FC<SchoolChatbotModalProps> = ({ isOpen, 
           {/* 답변 생성 중 (타이핑 인디케이터) */}
           {isLoading && (
             <div className="flex flex-col items-start animate-pulse">
-              <div className="max-w-[85%] rounded-xl rounded-bl-xs p-3 text-xs bg-white border border-[#e2dbce] text-[#666] flex items-center gap-2 shadow-2xs">
-                <Loader2 className="w-3.5 h-3.5 text-[#b82828] animate-spin" />
+              <div className="max-w-[85%] rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-xs bg-white border border-[#e5dfd3] text-[#6b6258] flex items-center gap-2 shadow-2xs">
+                <Loader2 className="w-3.5 h-3.5 text-[#9e242b] animate-spin" />
                 <span>플래닛 상담 조교가 답변을 작성하고 있습니다...</span>
               </div>
             </div>
@@ -272,7 +274,7 @@ export const SchoolChatbotModal: React.FC<SchoolChatbotModalProps> = ({ isOpen, 
 
         {/* 에러 재시도 알림 배너 */}
         {errorMessage && (
-          <div className="px-3 py-1.5 bg-red-100 text-red-900 text-[11px] flex items-center justify-between border-t border-red-200 shrink-0">
+          <div className="px-3.5 py-2 bg-red-100 text-red-900 text-[11px] flex items-center justify-between border-t border-red-200 shrink-0">
             <span className="truncate">{errorMessage}</span>
             <button
               type="button"
@@ -286,7 +288,7 @@ export const SchoolChatbotModal: React.FC<SchoolChatbotModalProps> = ({ isOpen, 
         )}
 
         {/* 입력창 */}
-        <footer className="p-2.5 bg-white border-t border-[#dfd8ca] shrink-0">
+        <footer className="p-3 bg-white border-t border-[#e5dfd3] shrink-0">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -302,12 +304,12 @@ export const SchoolChatbotModal: React.FC<SchoolChatbotModalProps> = ({ isOpen, 
               onKeyDown={handleKeyDown}
               disabled={isLoading}
               placeholder="행사에 대해 궁금한 점을 적어주세요..."
-              className="flex-1 bg-[#faf8f4] border border-[#d5cdbf] focus:border-[#872033] rounded-lg px-3 py-2 text-xs text-[#222] placeholder:text-[#999] outline-none transition-all disabled:bg-stone-100"
+              className="flex-1 bg-[#faf8f4] border border-[#ddd5c7] focus:bg-white focus:border-[#8f222a] rounded-xl px-3.5 py-2.5 text-xs text-[#221e1b] placeholder:text-[#9c9286] outline-none transition-all disabled:bg-stone-100"
             />
             <button
               type="submit"
               disabled={!inputValue.trim() || isLoading}
-              className="p-2 bg-[#872033] hover:bg-[#6e1929] disabled:bg-stone-300 text-white rounded-lg transition-all shadow-xs flex items-center justify-center shrink-0"
+              className="p-2.5 bg-[#8f222a] hover:bg-[#751b22] disabled:bg-stone-300 text-white rounded-xl transition-all shadow-xs flex items-center justify-center shrink-0"
               title="질문 전송"
             >
               {isLoading ? (
@@ -317,8 +319,8 @@ export const SchoolChatbotModal: React.FC<SchoolChatbotModalProps> = ({ isOpen, 
               )}
             </button>
           </form>
-          <div className="mt-1 flex items-center justify-between text-[10px] text-[#888] px-1 font-serif">
-            <span>Powered by Open HASA AI</span>
+          <div className="mt-1.5 flex items-center justify-between text-[10px] text-[#8a7f71] px-1 font-sans">
+            <span>Open HASA AI 기반 안내</span>
             <span>급한 문의: 운영진 오픈채팅</span>
           </div>
         </footer>

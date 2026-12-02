@@ -61,31 +61,31 @@ export const App: React.FC = () => {
 
   return (
     <div className="relative min-h-screen">
-      {/* 화면 빠른 전환 플로팅 스위처 (모바일 중앙 하단 / 데스크톱 우측 하단) - 일반 참가자용 기본 메뉴 */}
+      {/* 화면 빠른 전환 플로팅 스위처 (모바일 중앙 하단 / 데스크톱 우측 하단) */}
       <aside 
         aria-label="화면 모드 전환"
-        className="fixed bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 sm:left-auto sm:right-3 sm:translate-x-0 z-50 bg-[#16231b]/95 border border-[#ffffff]/30 rounded-full p-1 sm:p-1.5 text-[11px] sm:text-xs text-[#f7f5ed] font-serif flex items-center space-x-1 shadow-2xl backdrop-blur-md max-w-[calc(100vw-16px)] overflow-x-auto scrollbar-none print:hidden"
+        className="fixed bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 sm:left-auto sm:right-4 sm:translate-x-0 z-50 bg-[#1c2820]/90 border border-white/15 rounded-full p-1 text-xs text-[#f7f5ed] font-sans font-medium flex items-center gap-0.5 shadow-[0_10px_30px_rgba(15,23,18,0.28)] backdrop-blur-md max-w-[calc(100vw-16px)] overflow-x-auto scrollbar-none print:hidden"
       >
         <button
           onClick={() => changeView('teaser')}
-          className={`px-2.5 py-1 sm:px-3 sm:py-1 rounded-full whitespace-nowrap transition-all ${viewMode === 'teaser' ? 'bg-[#b82828] text-white font-bold shadow-sm' : 'hover:bg-white/10 text-[#ccc]'}`}
+          className={`px-3 py-1.5 rounded-full whitespace-nowrap transition-all ${viewMode === 'teaser' ? 'bg-[#f7f5ed] text-[#1c2820] font-bold shadow-xs' : 'hover:bg-white/10 text-[#d6d3cb]'}`}
           title="교실 칠판 티저"
         >
           칠판
         </button>
         <button
           onClick={() => changeView('main')}
-          className={`px-2.5 py-1 sm:px-3 sm:py-1 rounded-full whitespace-nowrap transition-all ${viewMode === 'main' ? 'bg-[#b82828] text-white font-bold shadow-sm' : 'hover:bg-white/10 text-[#ccc]'}`}
+          className={`px-3 py-1.5 rounded-full whitespace-nowrap transition-all ${viewMode === 'main' ? 'bg-[#f7f5ed] text-[#1c2820] font-bold shadow-xs' : 'hover:bg-white/10 text-[#d6d3cb]'}`}
           title="가정통신문 정식 안내"
         >
           가정통신문
         </button>
         <button
           onClick={() => changeView('admin')}
-          className={`px-2.5 py-1 sm:px-3 sm:py-1 rounded-full whitespace-nowrap transition-all flex items-center space-x-1 ${isAdminSection ? 'bg-[#3b5998] text-white font-bold shadow-sm' : 'hover:bg-white/10 text-[#ccc]'}`}
+          className={`px-3 py-1.5 rounded-full whitespace-nowrap transition-all flex items-center gap-1 ${isAdminSection ? 'bg-[#2e5238] text-white font-bold shadow-xs' : 'hover:bg-white/10 text-[#d6d3cb]'}`}
           title="운영진 관리자 (자리배치 & 정산)"
         >
-          <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+          <ShieldCheck className="w-3.5 h-3.5" />
           <span>관리자</span>
         </button>
       </aside>

@@ -10,13 +10,14 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <!-- canvas-confetti (신청 완료 축하 애니메이션) -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-  <!-- Google Fonts -->
+  <!-- Google Fonts & Pretendard -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
   
   <style>
     :root {
-      --paper-bg: #e8e4db;
-      --notebook-bg: #fffdf8;
+      --paper-bg: #f6f3eb;
+      --notebook-bg: #fffdf9;
       --pencil-dark: #3b332b;
       --pencil-mid: #6e6259;
       --pencil-light: #b8aea3;
@@ -25,16 +26,16 @@
     body {
       background-color: #18241e;
       font-family: 'Gowun Batang', 'Nanum Myeongjo', serif;
-      color: #2e2823;
+      color: #2c2620;
     }
-    /* 70g 회색빛 만화용지/갱지 텍스처 */
+    /* 부드러운 아이보리 코튼지 텍스처 */
     .gengji-paper {
       background-color: var(--paper-bg);
       background-image: 
-        radial-gradient(rgba(59, 51, 43, 0.05) 1px, transparent 0),
-        radial-gradient(rgba(59, 51, 43, 0.03) 1px, transparent 0);
-      background-size: 20px 20px;
-      background-position: 0 0, 10px 10px;
+        radial-gradient(rgba(59, 51, 43, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(59, 51, 43, 0.02) 1px, transparent 0);
+      background-size: 22px 22px;
+      background-position: 0 0, 11px 11px;
     }
     /* 드로잉 스케치북 & 줄공책 질감 */
     .lined-notebook {
@@ -108,10 +109,11 @@
     }
     body.is-embedded .main-paper-container {
       max-width: 100% !important;
-      border: 2px solid rgba(31, 27, 24, 0.4) !important;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12) !important;
+      background-color: #faf8f2 !important;
+      border: 1px solid #d8d0c1 !important;
+      box-shadow: 0 16px 44px -12px rgba(31, 27, 24, 0.1) !important;
       margin: 0 auto !important;
-      border-radius: 0.75rem !important;
+      border-radius: 1rem !important;
     }
     /* 모바일 가로 넘침 방지 및 키보드 접근성(Focus Visible) 규칙 */
     html,

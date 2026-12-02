@@ -160,28 +160,32 @@ export const GuestbookTab: React.FC = () => {
     <div className="space-y-6 max-w-3xl mx-auto font-sans text-[#1f1b18]">
       
       {/* 1. 상단 안내 헤더 카드 */}
-      <section className="bg-white border-2 border-[#d8d1c5] rounded-xl p-5 sm:p-6 shadow-sm">
-        <div className="flex items-center gap-2 mb-2">
-          <span className="text-xl">📝</span>
-          <h2 className="text-lg sm:text-xl font-bold font-serif text-[#16231b]">
-            플래닛 독서학교 한 줄 방명록
-          </h2>
-          <span className="ml-auto text-[11px] bg-[#2e5238] text-white px-2 py-0.5 rounded-full font-serif">
-            Supabase 연동
+      <section className="bg-white border border-[#e3ddd1] rounded-2xl p-5 sm:p-7 shadow-xs">
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-xl bg-[#2e5238]/10 text-[#2e5238] flex items-center justify-center">
+              <MessageSquare className="w-4 h-4" />
+            </div>
+            <h2 className="text-lg sm:text-xl font-bold font-serif text-[#181512]">
+              플래닛 독서학교 한 줄 방명록
+            </h2>
+          </div>
+          <span className="text-[11px] bg-[#2e5238]/10 text-[#2e5238] px-2.5 py-0.5 rounded-full font-sans font-medium">
+            실시간 연동
           </span>
         </div>
-        <p className="text-xs sm:text-sm text-[#555] leading-relaxed">
-          2026 연말모임 「플래닛의 새학기 & 수학여행」을 함께하는 동료 학우들에게 따뜻한 한 줄 인사나 기대평을 남겨주세요.
+        <p className="text-xs sm:text-sm text-[#6b6258] leading-relaxed">
+          2026 연말모임 「플래닛의 새학기 & 수학여행」을 함께하는 동료 학우들에게 따뜻한 인사와 기대평을 남겨주세요.
         </p>
 
         {/* 작성 폼 */}
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-          <div className="space-y-1">
+          <div className="space-y-1.5">
             <div className="flex justify-between items-center text-xs">
-              <label htmlFor="gb-name" className="font-bold text-[#333]">
-                이름 (1~20자) <span className="text-[#b82828]">*</span>
+              <label htmlFor="gb-name" className="font-semibold text-[#2c2620]">
+                이름 <span className="text-[#8a7f71] font-normal">(1~20자)</span> <span className="text-[#9e242b]">*</span>
               </label>
-              <span className={`text-[11px] font-mono ${name.length > 20 ? 'text-red-600 font-bold' : 'text-[#888]'}`}>
+              <span className={`text-[11px] font-mono tabular-nums ${name.length > 20 ? 'text-red-600 font-bold' : 'text-[#8a7f71]'}`}>
                 {name.length} / 20
               </span>
             </div>
@@ -193,16 +197,16 @@ export const GuestbookTab: React.FC = () => {
               onChange={(e) => setName(e.target.value)}
               placeholder="예: 김플래닛 또는 닉네임"
               disabled={isSubmitting}
-              className="w-full bg-[#fdfcf9] border border-[#d1c9bd] focus:border-[#2e5238] focus:ring-1 focus:ring-[#2e5238] rounded-lg px-3 py-2 text-xs sm:text-sm outline-none transition-all placeholder:text-[#aaa]"
+              className="w-full bg-[#faf8f4] border border-[#ddd5c7] focus:bg-white focus:border-[#2e5238] focus:ring-2 focus:ring-[#2e5238]/15 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none transition-all placeholder:text-[#a39a8e]"
             />
           </div>
 
-          <div className="space-y-1">
+          <div className="space-y-1.5">
             <div className="flex justify-between items-center text-xs">
-              <label htmlFor="gb-content" className="font-bold text-[#333]">
-                한 줄 내용 (1~200자) <span className="text-[#b82828]">*</span>
+              <label htmlFor="gb-content" className="font-semibold text-[#2c2620]">
+                한 줄 내용 <span className="text-[#8a7f71] font-normal">(1~200자)</span> <span className="text-[#9e242b]">*</span>
               </label>
-              <span className={`text-[11px] font-mono ${content.length > 200 ? 'text-red-600 font-bold' : 'text-[#888]'}`}>
+              <span className={`text-[11px] font-mono tabular-nums ${content.length > 200 ? 'text-red-600 font-bold' : 'text-[#8a7f71]'}`}>
                 {content.length} / 200
               </span>
             </div>
@@ -212,9 +216,9 @@ export const GuestbookTab: React.FC = () => {
               maxLength={200}
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              placeholder="예: 2026년도 플래닛 독서학교 학우들과 좋은 책 이야기로 마무리할 수 있어서 너무 기대돼요!"
+              placeholder="예: 올해도 플래닛 학우들과 좋은 책 이야기로 한 해를 마무리할 수 있어 설렙니다!"
               disabled={isSubmitting}
-              className="w-full bg-[#fdfcf9] border border-[#d1c9bd] focus:border-[#2e5238] focus:ring-1 focus:ring-[#2e5238] rounded-lg px-3 py-2 text-xs sm:text-sm outline-none transition-all placeholder:text-[#aaa] resize-none"
+              className="w-full bg-[#faf8f4] border border-[#ddd5c7] focus:bg-white focus:border-[#2e5238] focus:ring-2 focus:ring-[#2e5238]/15 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm outline-none transition-all placeholder:text-[#a39a8e] resize-none"
             />
           </div>
 
@@ -222,7 +226,7 @@ export const GuestbookTab: React.FC = () => {
           {formFeedback && (
             <div
               role="alert"
-              className={`p-3 rounded-lg text-xs flex items-center gap-2 ${
+              className={`p-3 rounded-xl text-xs flex items-center gap-2 ${
                 formFeedback.type === 'success'
                   ? 'bg-emerald-50 border border-emerald-200 text-emerald-900'
                   : 'bg-red-50 border border-red-200 text-red-900'
@@ -237,14 +241,14 @@ export const GuestbookTab: React.FC = () => {
             </div>
           )}
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
-            <span className="text-[11px] text-[#777] leading-tight">
-              🔒 방명록은 서버 유효성 검증 후 안전하게 저장되며, 최근 20건이 공개됩니다.
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1">
+            <span className="text-[11px] text-[#7a7167] leading-tight">
+              서버 유효성 검증 후 안전하게 저장되며 최근 20건이 공개됩니다.
             </span>
             <button
               type="submit"
               disabled={isSubmitting || !name.trim() || !content.trim()}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-[#2e5238] hover:bg-[#23402c] disabled:bg-stone-300 text-white font-bold rounded-lg text-xs sm:text-sm transition-all shadow-xs active:scale-95 shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-[#2e5238] hover:bg-[#23402c] disabled:bg-stone-300 text-white font-semibold rounded-xl text-xs sm:text-sm transition-all shadow-xs active:scale-95 shrink-0"
             >
               {isSubmitting ? (
                 <>
@@ -263,14 +267,14 @@ export const GuestbookTab: React.FC = () => {
       </section>
 
       {/* 2. 최근 방명록 목록 카드 */}
-      <section className="bg-white border border-[#d8d1c5] rounded-xl p-5 sm:p-6 shadow-sm">
-        <div className="flex items-center justify-between pb-3 border-b border-[#eee8dc] mb-4">
+      <section className="bg-white border border-[#e3ddd1] rounded-2xl p-5 sm:p-7 shadow-xs">
+        <div className="flex items-center justify-between pb-3.5 border-b border-[#efeae0] mb-4">
           <div className="flex items-center gap-2">
-            <h3 className="font-bold font-serif text-sm sm:text-base text-[#1f1b18]">
+            <h3 className="font-bold font-serif text-base text-[#181512]">
               최근 한 줄 방명록
             </h3>
             {!isLoading && (
-              <span className="text-xs bg-[#f4efe5] text-[#555] px-2 py-0.5 rounded-full font-mono">
+              <span className="text-xs bg-[#f3efe6] text-[#5c544b] px-2 py-0.5 rounded-full font-mono tabular-nums">
                 {entries.length}건
               </span>
             )}
@@ -279,7 +283,7 @@ export const GuestbookTab: React.FC = () => {
             type="button"
             onClick={fetchEntries}
             disabled={isLoading}
-            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs border border-[#d5cdbf] bg-[#fbf9f5] hover:bg-[#f0ece1] text-[#444] rounded-lg transition-all"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-[#ddd5c7] bg-[#faf8f4] hover:bg-[#f0ece2] text-[#4a423a] rounded-xl transition-all"
             title="목록 새로고침"
           >
             <RefreshCw className={`w-3 h-3 ${isLoading ? 'animate-spin' : ''}`} />
@@ -291,12 +295,12 @@ export const GuestbookTab: React.FC = () => {
         {isLoading && (
           <div
             role="status"
-            className="p-8 text-center bg-[#fdfcf9] border border-dashed border-[#dcd6c8] rounded-lg space-y-2 text-[#777]"
+            className="p-8 text-center bg-[#faf8f4] border border-dashed border-[#dcd5c7] rounded-xl space-y-2 text-[#7a7167]"
           >
             <Loader2 className="w-6 h-6 animate-spin text-[#2e5238] mx-auto" />
-            <p className="text-xs font-bold text-[#333]">방명록을 불러오는 중입니다...</p>
-            <p className="text-[11px] text-[#888]">
-              Supabase 데이터베이스에서 최근 20개의 한 줄 방명록을 가져오고 있습니다.
+            <p className="text-xs font-semibold text-[#2c2620]">방명록을 불러오는 중입니다...</p>
+            <p className="text-[11px] text-[#8a7f71]">
+              데이터베이스에서 최근 20개의 한 줄 방명록을 가져오고 있습니다.
             </p>
           </div>
         )}
@@ -305,11 +309,11 @@ export const GuestbookTab: React.FC = () => {
         {!isLoading && fetchError && (
           <div
             role="alert"
-            className="p-5 bg-red-50 border border-red-200 rounded-lg text-xs text-red-900 space-y-2"
+            className="p-5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-900 space-y-2"
           >
             <div className="font-bold flex items-center gap-1.5 text-red-800">
               <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
-              <span>⚠️ [오류 상태] 방명록을 불러오지 못했습니다</span>
+              <span>[오류 상태] 방명록을 불러오지 못했습니다</span>
             </div>
             <p className="pl-5 text-red-700 leading-relaxed">• 이유: {fetchError.reason}</p>
             <p className="pl-5 text-red-700 leading-relaxed">• 조치: {fetchError.action}</p>
@@ -317,7 +321,7 @@ export const GuestbookTab: React.FC = () => {
               <button
                 type="button"
                 onClick={fetchEntries}
-                className="px-3 py-1 bg-red-800 hover:bg-red-900 text-white font-bold rounded text-xs transition-all"
+                className="px-3.5 py-1.5 bg-red-800 hover:bg-red-900 text-white font-semibold rounded-lg text-xs transition-all"
               >
                 다시 불러오기
               </button>
@@ -329,49 +333,40 @@ export const GuestbookTab: React.FC = () => {
         {!isLoading && !fetchError && entries.length === 0 && (
           <div
             role="status"
-            className="p-8 text-center bg-[#fdfcf9] border border-dashed border-[#dcd6c8] rounded-lg space-y-2 text-[#777]"
+            className="p-8 text-center bg-[#faf8f4] border border-dashed border-[#dcd5c7] rounded-xl space-y-2 text-[#7a7167]"
           >
-            <Inbox className="w-7 h-7 text-[#aaa] mx-auto" />
-            <p className="text-xs font-bold text-[#444]">📭 아직 등록된 한 줄 방명록이 없습니다</p>
-            <p className="text-[11px] text-[#888]">
-              위 양식에서 첫 번째 방명록을 작성해 동료 학우들에게 첫 인사를 건네 보세요!
+            <Inbox className="w-7 h-7 text-[#a39a8e] mx-auto" />
+            <p className="text-xs font-semibold text-[#3a332d]">아직 등록된 한 줄 방명록이 없습니다</p>
+            <p className="text-[11px] text-[#8a7f71]">
+              위 양식에서 첫 번째 방명록을 작성해 동료 학우들에게 인사를 건네 보세요.
             </p>
           </div>
         )}
 
         {/* 상태 4: 정상 목록 */}
         {!isLoading && !fetchError && entries.length > 0 && (
-          <div className="space-y-3">
-            <div className="text-[11px] text-[#2e5238] bg-[#f0f7f2] border border-[#d6ebd9] px-3 py-1.5 rounded-lg flex items-center gap-1.5 font-medium">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>최신 20개의 한 줄 방명록이 최신순으로 표시됩니다.</span>
-            </div>
-
-            <ul className="divide-y divide-[#eee8dc]">
-              {entries.map((entry, idx) => (
-                <li key={entry.id || idx} className="py-3 px-1 space-y-1 group">
-                  <div className="flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-1.5 font-bold text-[#1f1b18]">
-                      <span className="w-5 h-5 rounded-full bg-[#f4efe5] text-[#2e5238] flex items-center justify-center text-[10px] font-mono">
-                        {entries.length - idx}
-                      </span>
-                      <User className="w-3 h-3 text-[#777]" />
-                      <span>{entry.name}</span>
-                    </div>
-                    {entry.created_at && (
-                      <div className="flex items-center gap-1 text-[10px] text-[#888] font-mono">
-                        <Clock className="w-3 h-3 text-[#aaa]" />
-                        <span>{formatDate(entry.created_at)}</span>
-                      </div>
-                    )}
+          <ul className="divide-y divide-[#efeae0]">
+            {entries.map((entry, idx) => (
+              <li key={entry.id || idx} className="py-3.5 px-1 space-y-1.5">
+                <div className="flex items-center justify-between text-xs">
+                  <div className="flex items-center gap-2 font-semibold text-[#181512]">
+                    <span className="w-5 h-5 rounded-full bg-[#f3efe6] text-[#2e5238] flex items-center justify-center text-[10px] font-mono tabular-nums">
+                      {entries.length - idx}
+                    </span>
+                    <span>{entry.name}</span>
                   </div>
-                  <p className="text-xs text-[#333] pl-6 leading-relaxed whitespace-pre-wrap break-words">
-                    {entry.content}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
+                  {entry.created_at && (
+                    <div className="flex items-center gap-1 text-[11px] text-[#8a7f71] font-mono tabular-nums">
+                      <span>{formatDate(entry.created_at)}</span>
+                    </div>
+                  )}
+                </div>
+                <p className="text-xs sm:text-[13px] text-[#3a332d] pl-7 leading-relaxed whitespace-pre-wrap break-words">
+                  {entry.content}
+                </p>
+              </li>
+            ))}
+          </ul>
         )}
       </section>
 

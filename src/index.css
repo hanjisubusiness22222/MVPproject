@@ -3,32 +3,34 @@
 @tailwind utilities;
 
 @layer utilities {
-  /* 교실 칠판 표면 질감 (초록 칠판 + 분필 가루 감성) */
+  /* 교실 칠판 표면 질감 (초록 칠판 + 은은한 깊이감) */
   .chalkboard-surface {
-    background-color: #17241b;
+    background-color: #192a20;
     background-image: 
-      radial-gradient(ellipse at 50% 30%, rgba(35, 56, 42, 0.7) 0%, rgba(18, 30, 22, 0.95) 100%),
-      radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-    background-size: 100% 100%, 16px 16px;
-    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6);
+      radial-gradient(ellipse at 50% 25%, rgba(44, 72, 54, 0.65) 0%, rgba(20, 34, 25, 0.96) 100%),
+      radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 18px 18px;
+    box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.45);
   }
 
-  /* 나무 액자 칠판 프레임 (모바일 8px / 데스크톱 14px) */
+  /* 나무 액자 칠판 프레임 (고급 월넛 우드 톤 & 부드러운 그림자) */
   .chalkboard-frame {
-    border: 8px solid #946944;
-    border-image: linear-gradient(135deg, #a77c55 0%, #7d5433 50%, #5e3c22 100%) 8;
+    border: 8px solid #8b6240;
+    border-image: linear-gradient(145deg, #a67b56 0%, #7c5434 55%, #5c3b21 100%) 8;
     box-shadow: 
-      0 12px 30px rgba(0, 0, 0, 0.6),
-      inset 0 2px 6px rgba(0, 0, 0, 0.6);
+      0 18px 40px -12px rgba(22, 35, 27, 0.28),
+      0 4px 12px rgba(22, 35, 27, 0.1),
+      inset 0 1px 4px rgba(0, 0, 0, 0.45);
   }
 
   @media (min-width: 640px) {
     .chalkboard-frame {
-      border-width: 14px;
-      border-image-slice: 14;
+      border-width: 12px;
+      border-image-slice: 12;
       box-shadow: 
-        0 20px 50px rgba(0, 0, 0, 0.7),
-        inset 0 2px 6px rgba(0, 0, 0, 0.6);
+        0 26px 56px -14px rgba(22, 35, 27, 0.32),
+        0 6px 16px rgba(22, 35, 27, 0.12),
+        inset 0 2px 5px rgba(0, 0, 0, 0.45);
     }
   }
 
@@ -43,21 +45,35 @@
 
   /* 칠판 분필 글씨 효과 */
   .chalk-text {
-    color: #f7f5ed;
-    text-shadow: 
-      0 0 1px rgba(255, 255, 255, 0.8),
-      0 0 3px rgba(247, 245, 237, 0.4);
+    color: #f8f6ef;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 0 2px rgba(255, 255, 255, 0.35);
     letter-spacing: -0.02em;
   }
 
-  /* 갱지 / 모조지 가정통신문 공문서 배경 질감 (초대장.png) */
+  /* 고급 코튼 모조지 가정통신문 배경 질감 */
   .retro-gazette-paper {
-    background-color: #f6f3eb;
+    background-color: #faf8f2;
     background-image: 
-      radial-gradient(#cfc5b2 0.8px, transparent 0.8px),
-      linear-gradient(180deg, rgba(200, 190, 170, 0.08) 0%, transparent 100%);
-    background-size: 10px 10px, 100% 100%;
+      radial-gradient(rgba(195, 184, 165, 0.28) 0.75px, transparent 0.75px),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(244, 239, 228, 0.4) 100%);
+    background-size: 14px 14px, 100% 100%;
     color: #1f1b18;
+  }
+
+  /* 부드러운 탭·모달 등장 애니메이션 */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
   /* 학교 결재 도장 및 직인 테두리 */
@@ -143,19 +159,20 @@
   }
 }
 
-/* 커스텀 아날로그 스크롤바 */
+/* 정돈된 웜 스톤 스크롤바 */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #121c15;
+  background: #f5f2eb;
 }
 ::-webkit-scrollbar-thumb {
-  background: #35533e;
-  border-radius: 3px;
+  background: #cbc3b4;
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #497255;
+  background: #9f9585;
 }
 
 /* 모바일 가로 넘침 방지 및 키보드 접근성(Focus Visible) 전역 규칙 */

@@ -49,7 +49,9 @@ export default {
         display: ['"Playfair Display"', 'serif'],
         classic: ['"Cormorant Garamond"', '"Noto Serif KR"', 'serif'],
         typewriter: ['"Courier Prime"', 'monospace'],
+        serif: ['"Gowun Batang"', '"Noto Serif KR"', '"Nanum Myeongjo"', 'Georgia', 'serif'],
         sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
       boxShadow: {
         'crest': '0 0 25px rgba(212, 175, 55, 0.25)',
