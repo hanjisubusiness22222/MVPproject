@@ -95,7 +95,7 @@ export const EVENT_CONFIG: EventConfig = {
   },
   
   // 배포된 Google Apps Script Web App URL (.env.local, GitHub Secrets, 기본 웹앱 연동)
-  googleScriptUrl: ((import.meta.env.VITE_GOOGLE_SCRIPT_URL as string) || "https://script.google.com/macros/s/AKfycbwC8jd6hk6Hqp4cd3cw8Rvanc8GZgBBQaBlE8ZFcrnpFIqe9ooJo2ExyNzcVn37QKvLVg/exec").replace(
+  googleScriptUrl: ((import.meta.env.VITE_GOOGLE_SCRIPT_URL as string) || "https://script.google.com/macros/s/AKfycbxwSYQXhhfPMO5ZSkgaxoKUArKD8PHSJTaLEBu-cUPCCisip_B-PlGfaEKHxn3rXSITBQ/exec").replace(
     /^https:\/\/script\.google\.com\/macros\/s\/https:\/\/script\.google\.com\/macros\/s\//,
     "https://script.google.com/macros/s/"
   )
