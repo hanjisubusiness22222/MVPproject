@@ -82,53 +82,53 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     handleSyncFromGoogleSheet(false);
   }, []);
 
-  // 신청 기록 삭제 (구글 시트 연동 + 로컬 저장소 제거)
+  // 신청 기록 삭제 (구글 시트 실제 행 삭제 후 재동기화)
   const handleDeleteRecord = async (target: RsvpRecord) => {
     const key = target.studentNumber || target.name;
     if (!window.confirm(`${target.name} 님의 신청 기록을 구글 시트에서 삭제하시겠습니까?\n(삭제 후에는 복구할 수 없습니다.)`)) {
       return;
     }
 
-    // 브라우저 로컬 임시 데이터만 있는 경우 즉시 로컬에서 삭제
-    if (target.source === 'local' || !target.studentNumber) {
-      setRecords((prev) =>
-        prev.filter((item) =>
-          target.studentNumber ? item.studentNumber !== target.studentNumber : item !== target
-        )
-      );
+    const clearFromLocalStorage = (studentNo?: string) => {
       try {
+        localStorage.removeItem('planet_admin_overrides');
+        if (!studentNo) return;
         const localSaved = JSON.parse(localStorage.getItem('planet_rsvps') || '[]');
         if (Array.isArray(localSaved)) {
           const filteredLocal = localSaved.filter(
-            (item: any) => item?.studentNumber !== target.studentNumber
+            (item: any) => item?.studentNumber !== studentNo
           );
           localStorage.setItem('planet_rsvps', JSON.stringify(filteredLocal));
         }
       } catch {}
+    };
+
+    if (!target.studentNumber || target.studentNumber === '2026-PLANET-LOCAL') {
+      clearFromLocalStorage(target.studentNumber);
+      setRecords((prev) => prev.filter((item) => item !== target));
       return;
     }
 
     setDeletingStudentNumber(key);
     try {
       const res = await deleteRsvpFromGoogleSheet(target.studentNumber);
+
+      // 브라우저 로컬 캐시에만 존재하고 실제 시트에는 없는 임시 항목이었던 경우 로컬 캐시만 정리
+      if (!res.deletedFromSheet && res.notFoundInSheet && target.source === 'local') {
+        clearFromLocalStorage(target.studentNumber);
+        await handleSyncFromGoogleSheet(false);
+        return;
+      }
+
       if (!res.deletedFromSheet) {
         alert(
-          `구글 시트에서 삭제하지 못했습니다.\n\n• 사유: ${res.reason || '알 수 없는 오류'}\n• 조치: ${res.action || '잠시 후 다시 시도해 주세요.'}`
+          `구글 시트에서 삭제하지 못했습니다.\n\n• 사유: ${res.reason || '알 수 없는 오류'}\n• 조치: ${res.action || '보안 서버 새로고침 후 다시 시도해 주세요.'}`
         );
         return;
       }
 
-      setRecords((prev) => prev.filter((item) => item.studentNumber !== target.studentNumber));
-      setSheetRowCount((prev) => Math.max(0, prev - 1));
-      try {
-        const localSaved = JSON.parse(localStorage.getItem('planet_rsvps') || '[]');
-        if (Array.isArray(localSaved)) {
-          const filteredLocal = localSaved.filter(
-            (item: any) => item?.studentNumber !== target.studentNumber
-          );
-          localStorage.setItem('planet_rsvps', JSON.stringify(filteredLocal));
-        }
-      } catch {}
+      clearFromLocalStorage(target.studentNumber);
+      await handleSyncFromGoogleSheet(false);
     } finally {
       setDeletingStudentNumber(null);
     }

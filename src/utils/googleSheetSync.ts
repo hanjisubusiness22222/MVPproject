@@ -235,27 +235,14 @@ export async function fetchGoogleSheetRecords(options?: { simulateError?: boolea
 
   const merged = [...serverRecords, ...localRecords];
 
-  // 관리자 화면에서 변경한 입금 상태 / 삭제 내역(planet_admin_overrides) 반영
-  let finalRecords = merged;
+  // 과거 로컬 전용 삭제/입금 오버라이드(planet_admin_overrides)로 인해
+  // 구글 시트 원본과 홈페이지 표시가 불일치하는 현상을 방지하기 위해 레거시 캐시를 정리하고 시트 원본을 그대로 사용합니다.
   try {
-    const rawOverrides = localStorage.getItem('planet_admin_overrides');
-    if (rawOverrides) {
-      const overrides = JSON.parse(rawOverrides) as Record<
-        string,
-        { paymentStatus?: '입금 완료' | '입금 대기'; deleted?: boolean }
-      >;
-      finalRecords = merged
-        .filter((r) => !overrides[r.studentNumber]?.deleted)
-        .map((r) =>
-          overrides[r.studentNumber]?.paymentStatus
-            ? { ...r, paymentStatus: overrides[r.studentNumber].paymentStatus! }
-            : r
-        );
-    }
+    localStorage.removeItem('planet_admin_overrides');
   } catch {}
 
   return {
-    records: finalRecords,
+    records: merged,
     fromSheetCount: serverRecords.length,
     syncedAt: new Date().toLocaleTimeString('ko-KR', {
       hour: '2-digit',
@@ -370,6 +357,7 @@ export async function submitRsvpToGoogleSheet(payload: Record<string, any>): Pro
  */
 export async function deleteRsvpFromGoogleSheet(studentNumber: string): Promise<{
   deletedFromSheet: boolean;
+  notFoundInSheet?: boolean;
   reason?: string;
   action?: string;
 }> {
@@ -382,8 +370,35 @@ export async function deleteRsvpFromGoogleSheet(studentNumber: string): Promise<
     };
   }
 
-  const scriptUrl = EVENT_CONFIG.googleScriptUrl;
+  // 1순위: 동일 도메인 Vercel Serverless API (/api/rsvp) 경유 (브라우저 CORS 리다이렉트 제약 우회)
+  try {
+    const apiRes = await fetch('/api/rsvp', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'delete', studentNumber: cleanStudentNumber })
+    });
+    const contentType = apiRes.headers.get('content-type') || '';
+    if (contentType.includes('application/json')) {
+      const apiData = await apiRes.json();
+      if (apiRes.ok && apiData.status === 'success' && apiData.deletedFromSheet === true) {
+        return { deletedFromSheet: true };
+      }
+      const reasonText = String(apiData.reason || '');
+      return {
+        deletedFromSheet: false,
+        notFoundInSheet: reasonText.includes('찾지 못했습니다'),
+        reason:
+          reasonText ||
+          '구글 시트 연동 서버에서 행 삭제가 확인되지 않았습니다.',
+        action:
+          apiData.action ||
+          '보안 서버 새로고침 후 다시 시도해 주세요.'
+      };
+    }
+  } catch {}
 
+  // 2순위: 로컬 개발 환경 등 /api/rsvp 미동작 시 Google Apps Script 직접 호출 폴백
+  const scriptUrl = EVENT_CONFIG.googleScriptUrl;
   if (isValidAppsScriptUrl(scriptUrl)) {
     try {
       const response = await fetch(scriptUrl, {
@@ -406,13 +421,15 @@ export async function deleteRsvpFromGoogleSheet(studentNumber: string): Promise<
         return { deletedFromSheet: true };
       }
 
+      const msg = String(result?.message || '');
       return {
         deletedFromSheet: false,
+        notFoundInSheet: msg.includes('찾지 못했습니다'),
         reason:
-          result?.message ||
+          msg ||
           '구글 시트 서버에서 행 삭제 완료 응답을 받지 못했습니다.',
         action:
-          'Google Apps Script 웹앱에 최신 google-apps-script.js(삭제 기능 포함)가 배포되어 있는지 확인해 주세요.'
+          '보안 서버 새로고침 후 다시 시도해 주세요.'
       };
     } catch {
       return {
@@ -422,30 +439,6 @@ export async function deleteRsvpFromGoogleSheet(studentNumber: string): Promise<
       };
     }
   }
-
-  try {
-    const apiRes = await fetch('/api/rsvp', {
-      method: 'DELETE',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'delete', studentNumber: cleanStudentNumber })
-    });
-    const contentType = apiRes.headers.get('content-type') || '';
-    if (contentType.includes('application/json')) {
-      const apiData = await apiRes.json();
-      if (apiRes.ok && apiData.status === 'success' && apiData.deletedFromSheet === true) {
-        return { deletedFromSheet: true };
-      }
-      return {
-        deletedFromSheet: false,
-        reason:
-          apiData.reason ||
-          '구글 시트 연동 서버에서 행 삭제가 확인되지 않았습니다.',
-        action:
-          apiData.action ||
-          'Google Apps Script 웹앱에 최신 google-apps-script.js(삭제 기능 포함)를 배포한 뒤 다시 시도해 주세요.'
-      };
-    }
-  } catch {}
 
   return {
     deletedFromSheet: false,

@@ -150,7 +150,7 @@ function doPost(e) {
 
       var values = sheet.getDataRange().getValues();
       for (var i = values.length - 1; i >= 0; i--) {
-        var rowStudentNumber = String(values[i][0] || '').trim();
+        var rowStudentNumber = String(values[i][0] || '').trim() || ('2026-PLANET-' + (1000 + i));
         if (rowStudentNumber === targetStudentNumber) {
           sheet.deleteRow(i + 1);
           SpreadsheetApp.flush();
