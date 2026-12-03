@@ -121,25 +121,28 @@ export default async function handler(req, res) {
     });
   }
 
-  if (req.method === 'POST') {
+  if (req.method === 'POST' || req.method === 'DELETE') {
     if (!hasValidScriptUrl) {
       return res.status(503).json({
         status: 'error',
         savedToSheet: false,
+        deletedFromSheet: false,
         reason:
-          '비공개 구글 시트 연동 서버(GOOGLE_SCRIPT_URL)가 아직 연결되지 않아 실제 구글 시트에 신청 내역이 저장되지 않았습니다.',
+          '비공개 구글 시트 연동 서버(GOOGLE_SCRIPT_URL)가 아직 연결되지 않아 실제 구글 시트와 동기화되지 않았습니다.',
         action:
-          '1) 실제 시트 저장이 확인되지 않았으므로 "접수되었습니다"로 처리하지 않고 실패를 안내합니다. 2) 관리자는 비공개 구글 시트의 Apps Script 웹앱 배포 URL을 환경변수(VITE_GOOGLE_SCRIPT_URL)에 등록한 뒤 다시 시도해 주세요.'
+          '1) 실제 시트 반영이 확인되지 않았으므로 실패를 안내합니다. 2) 관리자는 비공개 구글 시트의 Apps Script 웹앱 배포 URL을 환경변수(VITE_GOOGLE_SCRIPT_URL)에 등록한 뒤 다시 시도해 주세요.'
       });
     }
 
     try {
-      const payload = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
+      const payload = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
+      const isDeleteRequest = req.method === 'DELETE' || String(payload.action || '').toLowerCase() === 'delete';
+
       const response = await fetch(scriptUrl, {
         method: 'POST',
         redirect: 'follow',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(isDeleteRequest ? { action: 'delete', studentNumber: payload.studentNumber } : payload)
       });
 
       if (!response.ok) {
@@ -147,6 +150,27 @@ export default async function handler(req, res) {
       }
 
       const result = await response.json();
+
+      if (isDeleteRequest) {
+        if (result.status !== 'success' || result.deletedFromSheet !== true) {
+          return res.status(502).json({
+            status: 'error',
+            deletedFromSheet: false,
+            reason:
+              result.message ||
+              '구글 시트 서버에서 행 삭제 완료 응답을 받지 못해 시트에서 삭제되지 않았습니다.',
+            action:
+              'Google Apps Script 웹앱에 최신 google-apps-script.js(삭제 기능 포함)가 배포되어 있는지 확인해 주세요.'
+          });
+        }
+
+        return res.status(200).json({
+          status: 'success',
+          deletedFromSheet: true,
+          studentNumber: result.studentNumber || payload.studentNumber
+        });
+      }
+
       if (result.status !== 'success' || result.savedToSheet === false) {
         return res.status(502).json({
           status: 'error',

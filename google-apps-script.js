@@ -137,6 +137,39 @@ function doPost(e) {
       data = e.parameter;
     }
 
+    // [DELETE] 관리자 대시보드에서 학번 기준 행 삭제 요청
+    if (String(data.action || '').toLowerCase() === 'delete') {
+      var targetStudentNumber = String(data.studentNumber || '').trim();
+      if (!targetStudentNumber) {
+        return ContentService.createTextOutput(JSON.stringify({
+          status: 'error',
+          deletedFromSheet: false,
+          message: '삭제할 대상의 학번(studentNumber)이 필요합니다.'
+        })).setMimeType(ContentService.MimeType.JSON);
+      }
+
+      var values = sheet.getDataRange().getValues();
+      for (var i = values.length - 1; i >= 0; i--) {
+        var rowStudentNumber = String(values[i][0] || '').trim();
+        if (rowStudentNumber === targetStudentNumber) {
+          sheet.deleteRow(i + 1);
+          SpreadsheetApp.flush();
+          return ContentService.createTextOutput(JSON.stringify({
+            status: 'success',
+            deletedFromSheet: true,
+            studentNumber: targetStudentNumber,
+            message: '구글 시트에서 해당 신청 내역이 삭제되었습니다.'
+          })).setMimeType(ContentService.MimeType.JSON);
+        }
+      }
+
+      return ContentService.createTextOutput(JSON.stringify({
+        status: 'error',
+        deletedFromSheet: false,
+        message: '구글 시트에서 해당 학번(' + targetStudentNumber + ')을 찾지 못했습니다.'
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
     var studentNumber = data.studentNumber || ('2026-PLANET-' + Math.floor(1000 + Math.random() * 9000));
     var name = String(data.name || data.cleanName || '').trim();
     var phone = String(data.phone || '').trim();

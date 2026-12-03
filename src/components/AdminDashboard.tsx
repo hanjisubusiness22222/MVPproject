@@ -5,6 +5,7 @@ import {
   RefreshCw, Trash2, Receipt, Printer
 } from 'lucide-react';
 import {
+  deleteRsvpFromGoogleSheet,
   fetchGoogleSheetRecords,
   maskNameValue,
   maskPhoneNumber,
@@ -55,6 +56,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'completed' | 'pending'>('all');
   const [sessionFilter, setSessionFilter] = useState<'all' | 'both' | 's1' | 's2'>('all');
+  const [deletingStudentNumber, setDeletingStudentNumber] = useState<string | null>(null);
 
   // 구글 시트(gid=1206999111) 실시간 동기화 함수
   const handleSyncFromGoogleSheet = async (simulateError = false) => {
@@ -80,32 +82,20 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     handleSyncFromGoogleSheet(false);
   }, []);
 
-  // 관리자 상태 변경(입금 토글/삭제)을 별도 키(planet_admin_overrides)에만 기록 (planet_rsvps 오염 방지)
-  const updateAdminOverride = (studentNumber: string | undefined, patch: { paymentStatus?: '입금 완료' | '입금 대기'; deleted?: boolean }) => {
-    if (!studentNumber) return;
-    try {
-      const existing = JSON.parse(localStorage.getItem('planet_admin_overrides') || '{}');
-      existing[studentNumber] = { ...(existing[studentNumber] || {}), ...patch };
-      localStorage.setItem('planet_admin_overrides', JSON.stringify(existing));
-    } catch {}
-  };
+  // 신청 기록 삭제 (구글 시트 연동 + 로컬 저장소 제거)
+  const handleDeleteRecord = async (target: RsvpRecord) => {
+    const key = target.studentNumber || target.name;
+    if (!window.confirm(`${target.name} 님의 신청 기록을 구글 시트에서 삭제하시겠습니까?\n(삭제 후에는 복구할 수 없습니다.)`)) {
+      return;
+    }
 
-  // 입금 상태 토글
-  const togglePaymentStatus = (idx: number) => {
-    const updated = [...records];
-    const nextStatus = updated[idx].paymentStatus === '입금 완료' ? '입금 대기' : '입금 완료';
-    updated[idx] = { ...updated[idx], paymentStatus: nextStatus };
-    setRecords(updated);
-    updateAdminOverride(updated[idx].studentNumber, { paymentStatus: nextStatus });
-  };
-
-  // 신청 기록 삭제 (로컬 저장소에서도 함께 제거)
-  const handleDeleteRecord = (idx: number) => {
-    const target = records[idx];
-    if (window.confirm(`${target.name} 님의 신청 기록을 삭제하시겠습니까?`)) {
-      const updated = records.filter((_, i) => i !== idx);
-      setRecords(updated);
-      updateAdminOverride(target.studentNumber, { deleted: true });
+    // 브라우저 로컬 임시 데이터만 있는 경우 즉시 로컬에서 삭제
+    if (target.source === 'local' || !target.studentNumber) {
+      setRecords((prev) =>
+        prev.filter((item) =>
+          target.studentNumber ? item.studentNumber !== target.studentNumber : item !== target
+        )
+      );
       try {
         const localSaved = JSON.parse(localStorage.getItem('planet_rsvps') || '[]');
         if (Array.isArray(localSaved)) {
@@ -115,6 +105,32 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           localStorage.setItem('planet_rsvps', JSON.stringify(filteredLocal));
         }
       } catch {}
+      return;
+    }
+
+    setDeletingStudentNumber(key);
+    try {
+      const res = await deleteRsvpFromGoogleSheet(target.studentNumber);
+      if (!res.deletedFromSheet) {
+        alert(
+          `구글 시트에서 삭제하지 못했습니다.\n\n• 사유: ${res.reason || '알 수 없는 오류'}\n• 조치: ${res.action || '잠시 후 다시 시도해 주세요.'}`
+        );
+        return;
+      }
+
+      setRecords((prev) => prev.filter((item) => item.studentNumber !== target.studentNumber));
+      setSheetRowCount((prev) => Math.max(0, prev - 1));
+      try {
+        const localSaved = JSON.parse(localStorage.getItem('planet_rsvps') || '[]');
+        if (Array.isArray(localSaved)) {
+          const filteredLocal = localSaved.filter(
+            (item: any) => item?.studentNumber !== target.studentNumber
+          );
+          localStorage.setItem('planet_rsvps', JSON.stringify(filteredLocal));
+        }
+      } catch {}
+    } finally {
+      setDeletingStudentNumber(null);
     }
   };
 
@@ -490,12 +506,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     </div>
                     <button
                       type="button"
-                      onClick={() => handleDeleteRecord(idx)}
-                      className="p-1.5 text-[#aaa] hover:text-[#b82828] transition-colors shrink-0"
-                      title="삭제"
+                      onClick={() => handleDeleteRecord(r)}
+                      disabled={deletingStudentNumber === (r.studentNumber || r.name)}
+                      className="p-1.5 text-[#aaa] hover:text-[#b82828] disabled:opacity-40 transition-colors shrink-0"
+                      title="구글 시트에서 삭제"
                       aria-label={`${r.name} 신청 기록 삭제`}
                     >
-                      <Trash2 className="w-4 h-4" />
+                      {deletingStudentNumber === (r.studentNumber || r.name) ? (
+                        <RefreshCw className="w-4 h-4 animate-spin text-[#b82828]" />
+                      ) : (
+                        <Trash2 className="w-4 h-4" />
+                      )}
                     </button>
                   </div>
 
@@ -512,17 +533,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <span className="text-[11px] text-[#555] truncate">
                       📚 {r.bookTitle || '-'}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => togglePaymentStatus(idx)}
-                      className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-all shadow-sm shrink-0 ${
+                    <span
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 ${
                         r.paymentStatus === '입금 완료'
-                          ? 'bg-[#2e5238] text-white hover:bg-[#23402c]'
-                          : 'bg-[#fceded] text-[#b82828] border border-[#b82828] hover:bg-[#f8dede]'
+                          ? 'bg-[#2e5238] text-white'
+                          : 'bg-[#fff5f5] text-[#9e242b] border border-[#e5c2c4]'
                       }`}
                     >
-                      {r.paymentStatus === '입금 완료' ? '✓ 입금 완료' : '⌛ 입금 대기'}
-                    </button>
+                      {r.paymentStatus === '입금 완료' ? '✓ 입금 완료' : '입금 대기'}
+                    </span>
                   </div>
                 </div>
               ))
@@ -567,7 +586,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   <th className="p-3.5 font-semibold">참석 세션</th>
                   <th className="p-3.5 font-semibold">선물 도서 제목</th>
                   <th className="p-3.5 font-semibold">회비</th>
-                  <th className="p-3.5 font-semibold text-center">입금 여부 (토글)</th>
+                  <th className="p-3.5 font-semibold text-center">입금 여부</th>
                   <th className="p-3.5 font-semibold text-center">관리</th>
                 </tr>
               </thead>
@@ -599,27 +618,30 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         {r.fee.toLocaleString()}원
                       </td>
                       <td className="p-3.5 text-center">
-                        <button
-                          type="button"
-                          onClick={() => togglePaymentStatus(idx)}
-                          className={`px-3 py-1 rounded-full text-xs font-semibold transition-all shadow-2xs ${
+                        <span
+                          className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${
                             r.paymentStatus === '입금 완료'
-                              ? 'bg-[#2e5238] text-white hover:bg-[#23402c]'
-                              : 'bg-[#fff5f5] text-[#9e242b] border border-[#e5c2c4] hover:bg-[#fee8e8]'
+                              ? 'bg-[#2e5238] text-white'
+                              : 'bg-[#fff5f5] text-[#9e242b] border border-[#e5c2c4]'
                           }`}
                         >
                           {r.paymentStatus === '입금 완료' ? '✓ 입금 완료' : '입금 대기'}
-                        </button>
+                        </span>
                       </td>
                       <td className="p-3.5 text-center">
                         <button
                           type="button"
-                          onClick={() => handleDeleteRecord(idx)}
-                          className="p-1.5 text-[#a39a8e] hover:text-[#9e242b] transition-colors"
-                          title="삭제"
+                          onClick={() => handleDeleteRecord(r)}
+                          disabled={deletingStudentNumber === (r.studentNumber || r.name)}
+                          className="p-1.5 text-[#a39a8e] hover:text-[#9e242b] disabled:opacity-40 transition-colors"
+                          title="구글 시트에서 삭제"
                           aria-label={`${r.name} 신청 기록 삭제`}
                         >
-                          <Trash2 className="w-4 h-4" />
+                          {deletingStudentNumber === (r.studentNumber || r.name) ? (
+                            <RefreshCw className="w-4 h-4 animate-spin text-[#9e242b]" />
+                          ) : (
+                            <Trash2 className="w-4 h-4" />
+                          )}
                         </button>
                       </td>
                     </tr>

@@ -364,6 +364,96 @@ export async function submitRsvpToGoogleSheet(payload: Record<string, any>): Pro
   };
 }
 
+/**
+ * 비공개 구글 시트에서 학번(studentNumber) 기준으로 참가 신청 행을 실제로 삭제합니다.
+ * - 시트에서 실제 삭제 확인 응답(deletedFromSheet: true)을 받은 경우에만 성공을 반환합니다.
+ */
+export async function deleteRsvpFromGoogleSheet(studentNumber: string): Promise<{
+  deletedFromSheet: boolean;
+  reason?: string;
+  action?: string;
+}> {
+  const cleanStudentNumber = String(studentNumber || '').trim();
+  if (!cleanStudentNumber) {
+    return {
+      deletedFromSheet: false,
+      reason: '삭제할 신청자의 학번 정보가 비어 있습니다.',
+      action: '새로고침 후 다시 시도해 주세요.'
+    };
+  }
+
+  const scriptUrl = EVENT_CONFIG.googleScriptUrl;
+
+  if (isValidAppsScriptUrl(scriptUrl)) {
+    try {
+      const response = await fetch(scriptUrl, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'delete', studentNumber: cleanStudentNumber })
+      });
+
+      if (!response.ok) {
+        return {
+          deletedFromSheet: false,
+          reason: `구글 시트 연동 서버가 오류 상태 코드(HTTP ${response.status})를 반환하여 삭제되지 않았습니다.`,
+          action: 'Google Apps Script 웹앱 배포 상태 및 권한을 확인한 뒤 다시 시도해 주세요.'
+        };
+      }
+
+      const result = await response.json();
+      if (result && result.status === 'success' && result.deletedFromSheet === true) {
+        return { deletedFromSheet: true };
+      }
+
+      return {
+        deletedFromSheet: false,
+        reason:
+          result?.message ||
+          '구글 시트 서버에서 행 삭제 완료 응답을 받지 못했습니다.',
+        action:
+          'Google Apps Script 웹앱에 최신 google-apps-script.js(삭제 기능 포함)가 배포되어 있는지 확인해 주세요.'
+      };
+    } catch {
+      return {
+        deletedFromSheet: false,
+        reason: '구글 시트 연동 서버와의 통신 중 오류가 발생하여 시트에서 삭제되지 않았습니다.',
+        action: '네트워크 연결 및 Apps Script 웹앱 배포 설정을 확인해 주세요.'
+      };
+    }
+  }
+
+  try {
+    const apiRes = await fetch('/api/rsvp', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'delete', studentNumber: cleanStudentNumber })
+    });
+    const contentType = apiRes.headers.get('content-type') || '';
+    if (contentType.includes('application/json')) {
+      const apiData = await apiRes.json();
+      if (apiRes.ok && apiData.status === 'success' && apiData.deletedFromSheet === true) {
+        return { deletedFromSheet: true };
+      }
+      return {
+        deletedFromSheet: false,
+        reason:
+          apiData.reason ||
+          '구글 시트 연동 서버에서 행 삭제가 확인되지 않았습니다.',
+        action:
+          apiData.action ||
+          'Google Apps Script 웹앱에 최신 google-apps-script.js(삭제 기능 포함)를 배포한 뒤 다시 시도해 주세요.'
+      };
+    }
+  } catch {}
+
+  return {
+    deletedFromSheet: false,
+    reason: '비공개 구글 시트 연동 서버와 연결할 수 없어 시트에서 삭제되지 않았습니다.',
+    action: '잠시 후 다시 시도하거나 구글 시트에서 직접 해당 행을 확인해 주세요.'
+  };
+}
+
 export interface SyncedSettlementItem {
   id: string;
   category: 'income' | 'expense_session1' | 'expense_session2' | 'expense_common';
