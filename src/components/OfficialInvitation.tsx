@@ -802,10 +802,10 @@ export const OfficialInvitation: React.FC<OfficialInvitationProps> = ({
         </div>
         <div className="max-w-xl mx-auto bg-white/80 border border-[#e5dfd3] rounded-xl px-4 py-3 text-[11px] text-[#5c544b] leading-relaxed text-left sm:text-center space-y-1">
           <p>
-            <strong className="text-[#2c2620]">데이터 출처 및 갱신일:</strong> 플래닛 독서학교 Google Sheets 실시간 연동 DB (gid=1206999111) 및 로컬 스토리지 · 최근 갱신일: <strong>2026-10-19</strong>
+            <strong className="text-[#2c2620]">데이터 출처 및 갱신일:</strong> 플래닛 독서학교 Google Sheets 실시간 연동 DB (gid=1206999111) 및 로컬 스토리지 · 최근 갱신일: <strong>2026-12-03</strong>
           </p>
           <p>
-            <strong className="text-[#2c2620]">이용 조건 및 보안 처리:</strong> 참석 확인·좌석 배정·정산 목적으로만 최소한의 정보를 활용하며, 연락처 마스킹(010-****-1234) 및 GitHub Secrets 인증키 분리로 개인정보를 보호합니다.
+            <strong className="text-[#2c2620]">이용 조건 및 보안 처리:</strong> 참석 확인·좌석 배정·정산 목적으로만 최소한의 정보를 활용하며, 연락처 마스킹(010-****-1234) 및 서버 환경변수·GitHub Secrets 인증키 분리로 개인정보를 보호합니다.
           </p>
         </div>
         <div className="pt-1 flex flex-wrap items-center justify-center gap-2">

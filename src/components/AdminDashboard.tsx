@@ -690,11 +690,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[11px] leading-relaxed">
             <div className="space-y-1">
               <p><strong className="text-[#2c2620]">• 데이터 출처:</strong> 플래닛 독서학교 2026 연말모임 비공개 Google Sheets DB (외부 직접 공유 차단, 보안 서버 API 경유) 및 브라우저 캐시</p>
-              <p><strong className="text-[#2c2620]">• 데이터 갱신일:</strong> 2026-11-05 (페이지 진입 및 새로고침 시 보안 서버 동기화 {lastSyncedAt ? `/ 최근 확인: ${lastSyncedAt}` : ''})</p>
+              <p><strong className="text-[#2c2620]">• 데이터 갱신일:</strong> 2026-12-03 (페이지 진입 및 새로고침 시 보안 서버 동기화 {lastSyncedAt ? `/ 최근 확인: ${lastSyncedAt}` : ''})</p>
             </div>
             <div className="space-y-1">
               <p><strong className="text-[#2c2620]">• 이용 조건 및 개인정보 보호:</strong> 관리자 인증(비밀번호) 후에만 명단을 열람할 수 있으며, 행사 운영 목적으로만 활용합니다.</p>
-              <p><strong className="text-[#2c2620]">• 인증키 보안 처리:</strong> Google Apps Script 웹훅 URL 및 민감 설정값은 소스코드에 하드코딩하지 않고 GitHub Secrets / 서버 환경변수로만 관리합니다.</p>
+              <p><strong className="text-[#2c2620]">• 인증키 보안 처리:</strong> AI·DB 등 민감 인증키는 소스코드에 하드코딩하지 않고 Vercel 서버 환경변수 및 GitHub Secrets로만 분리 관리합니다.</p>
             </div>
           </div>
         </section>

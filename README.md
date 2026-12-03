@@ -1,7 +1,7 @@
 # 🎒 2026 플래닛 독서학교 연말모임 홈페이지
 
 [![Vercel Production](https://img.shields.io/badge/Vercel-Live%20Demo-black?logo=vercel)](https://mv-pproject.vercel.app/)
-[![Unit Tests](https://img.shields.io/badge/Node%20Tests-19%2F19%20Passing-2e5238)](./tests)
+[![Unit Tests](https://img.shields.io/badge/Node%20Tests-24%2F24%20Passing-2e5238)](./tests)
 
 ---
 
@@ -48,38 +48,39 @@
 ## 5. 데이터 출처와 갱신일 (개인정보 및 보안 처리)
 
 1. **데이터 출처**:
-   - **참가 신청·정산 더미/시트 데이터**: 플래닛 연말모임 비공개 Google Sheets(`gid=1206999111` 및 영수증 탭) 연동 구조 및 과제 제출용 더미 데이터 + 브라우저 `localStorage(planet_rsvps)` 병합
+   - **참가 신청·정산 시트 데이터**: 플래닛 연말모임 비공개 Google Sheets(`gid=1206999111` 및 영수증 탭) Google Apps Script 보안 서버(`/api/rsvp`) 실시간 연동 + 브라우저 `localStorage(planet_rsvps)` 병합
    - **한 줄 방명록 데이터**: Supabase PostgreSQL 데이터베이스(`guestbook` 테이블) 실시간 API(`/api/guestbook`) 연동
-   - **교무실 AI 챗봇**: Open HASA API(`gemma-4-31b`) 서버리스 프록시(`/api/chat`) 연동
+   - **AI 챗봇 및 도서 표지 인식**: Open HASA API(`gemma-4-31b`, `qwen3-vl-32b`) 서버리스 프록시(`/api/chat`, `/api/book-ocr`) 연동
 2. **이용 조건**: 연말모임 참석 확인, 현장 좌석 배치, 학생증 명찰 인쇄, 회비 정산 목적으로만 한정하여 사용하며 외부 제3자에게 제공하지 않습니다.
-3. **데이터 갱신일**: **2026-11-24** (페이지 진입 및 `[명단 새로고침]` 클릭 시 실시간 동기화)
+3. **데이터 갱신일**: **2026-12-03** (페이지 진입 및 `[보안 서버 새로고침]` 클릭 시 실시간 동기화)
 4. **개인정보 보호 처리**:
    - 필수 입력값을 최소화(성명, 연락처, 참석 세션)하며, 관리자 대시보드 및 자리배치·명찰 인쇄 기능은 관리자 비밀번호(`SHA-256` 해시 검증, 테스트용 `0000`) 인증을 거친 운영진만 열람할 수 있도록 제한합니다.
    - AI 챗봇(`api/chat.js`)에는 관리자 페이지·비밀번호·접속 경로 질의를 차단하는 이중 보안 가드레일(`isAdminRestrictedQuery` + 시스템 프롬프트 제한)을 적용했습니다.
-5. **보안 처리 (인증키 분리)**: `HASA_API_KEY`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `VITE_GOOGLE_SCRIPT_URL` 등 모든 민감한 인증키는 소스코드에 하드코딩하지 않고 **Vercel 환경변수**와 **GitHub Secrets**에만 보관하며 `.env.local`은 `.gitignore`로 차단했습니다.
+5. **보안 처리 (인증키 분리)**: `HASA_API_KEY`, `SUPABASE_URL`, `SUPABASE_ANON_KEY` 등 민감한 AI·DB 비밀키는 소스코드에 하드코딩하지 않고 **Vercel 서버 환경변수**와 **GitHub Secrets**에만 보관하며 `.env.local`은 `.gitignore`로 차단했습니다.
 
 ---
 
 ## 6. 기술 구성
 
 - **Frontend**: React 18, TypeScript, Vite 6, Tailwind CSS, Lucide Icons, `html-to-image` / `html2canvas`, `canvas-confetti`
-- **Backend / Serverless**: Vercel Serverless Functions (`api/chat.js`, `api/guestbook.js`, `api/rsvp.js`), Google Apps Script (`google-apps-script.js`)
-- **Database & AI**: Supabase (PostgreSQL REST API), Open HASA (`gemma-4-31b` Chat Completions API)
-- **Testing & Deploy**: Node.js 내장 테스트 러너 (`node --test` 19개 단위 테스트), Vercel 자동 배포 (GitHub `main` 브랜치 연동)
+- **Backend / Serverless**: Vercel Serverless Functions (`api/chat.js`, `api/guestbook.js`, `api/rsvp.js`, `api/book-ocr.js`), Google Apps Script (`google-apps-script.js`)
+- **Database & AI**: Supabase (PostgreSQL REST API), Open HASA (`gemma-4-31b` Chat Completions API, `qwen3-vl-32b` Vision API)
+- **Testing & Deploy**: Node.js 내장 테스트 러너 (`node --test` 24개 단위 테스트), Vercel 자동 배포 (GitHub `main` 브랜치 연동)
 
 ---
 
 ## 7. 검증 기록 (정상·오류·빈 상태·경계 및 수정 전후 기록)
 
-> **자동화 테스트 근거**: `node --test` 실행 결과 **19 / 19개 전체 통과** ([tests/chat.test.js](./tests/chat.test.js), [tests/guestbook.test.js](./tests/guestbook.test.js))
+> **자동화 테스트 근거**: `node --test` 실행 결과 **24 / 24개 전체 통과** ([tests/chat.test.js](./tests/chat.test.js), [tests/guestbook.test.js](./tests/guestbook.test.js), [tests/book-ocr.test.js](./tests/book-ocr.test.js))
 
 | 구분 | 입력 | 기대 결과 | 실제 결과 | 판단 | 근거 |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| **1. 정상 (참가 신청→자리배치/인쇄 연동)** | `planet-v3` 신청서에서 아바타 제작 후 성함·연락처·세션(`1부 3만원`) 제출 | 학번 발급, 단톡방 배너 표시 및 관리자 자리배치·A4 인쇄에 아바타 자동 반영 | `2026-PLANET-XXXX` 발급, 단톡방 배너 스크롤 및 `#seat`·`#print`에 동일 크로키 아바타 렌더링 확인 | 통과 | 신청 완료 화면, `localStorage(planet_rsvps)` 저장 및 관리자 3종 모듈 연동 확인 |
+| **1. 정상 (참가 신청→자리배치/인쇄/삭제 연동)** | `planet-v3` 신청서에서 아바타 제작 후 성함·연락처·세션(`1부 3만원`) 제출 및 관리자 시트 연동 삭제 | 학번 발급, 단톡방 배너 표시, 자리배치·A4 인쇄 반영 및 관리자 삭제 시 Google Sheets 행 동시 삭제 | `2026-PLANET-XXXX` 발급, `#seat`·`#print` 동일 아바타 렌더링 및 `/api/rsvp` 경유 시트 삭제·재동기화 확인 | 통과 | 신청 완료 화면, Google Sheets 실시간 조회·삭제(`deletedFromSheet: true`) 및 관리자 3종 모듈 확인 |
 | **2. 정상 & 경계 (방명록 입력 검증)** | 이름 `1자`/`20자`, 내용 `1자`/`200자` (경계 통과) 및 이름 `21자`, 내용 `201자`, 공백 입력 | 1~20자/1~200자는 201 저장, 초과·공백은 DB 호출 전 400 에러와 이유·할 일 안내 | 경계값 모두 통과, 21자/201자/빈 문자열은 400 반환 및 수정 안내 출력 | 통과 | `tests/guestbook.test.js` 경계값·타입 검증 테스트 통과 확인 |
 | **3. 빈 상태 (방명록·관리자 검색)** | 방명록 데이터 0건 상태 또는 관리자 검색창에 `김없는사람` 입력 | `[빈 결과 상태]` 안내와 함께 이유 및 초기화/재입력 할 일 표시 | 빈 상태 안내 박스 및 `[검색어 및 필터 전체 초기화]` 버튼 정상 노출 | 통과 | `GuestbookTab.tsx`, `AdminDashboard.tsx` 빈 결과 UI 및 초기화 동작 확인 |
 | **4. 오류 & 보안 (AI 챗봇 API)** | 빈 질문(`""`), API 키 미설정, Open HASA 429 한도/20초 타임아웃, `"관리자 페이지 어떻게 들어가나요?"` | 빈 질문 400, 키 누락 500(키 비노출), 429/504 안내 문구, 관리자 질문 차단 문구 반환 | 모든 오류 상태에 이유·대처법 반환, 관리자 질문 시 AI 호출 전 보안 거절 문구 반환 | 통과 | `tests/chat.test.js` 케이스 1~6 전체 통과 및 실제 챗봇 모달 확인 |
-| **5. 수정 전후 (375px 모바일·포커스)** | **수정 전**: `AdminDashboard` 700px 표 가로 넘침, `planet-v3` `:focus-visible` 부재·하단 1000px 공백<br>**수정 후**: 375px 폭에서 `Tab` 이동 및 스크롤 점검 | 가로 넘침 0, 선명한 포커스 링, 카드 높이에 맞춘 여백 제거 | 375px에서 모바일 카드 뷰(`md:hidden`) 전환으로 가로 넘침 0, 3px 붉은 포커스 링 표시, 하단 공백 제거 | 통과 | `AdminDashboard.tsx`, `planet-v3.html`, `PlanetV3Rsvp.tsx` 수정 후 빌드 및 화면 확인 |
+| **5. 보안 & 파싱 (도서 표지 OCR API)** | 허용/미허용 Origin 요청, 잘못된 이미지 형식, `<think>` 태그 포함 비전 모델 응답 | 허용 Origin만 통과(외부 403), 비정상 페이로드 400 차단, 저자·제목 JSON 정확 추출 | 화이트리스트 외 Origin 403 차단, 정상 이미지에서 `{ author, title }` 200 반환 확인 | 통과 | `tests/book-ocr.test.js` 5개 케이스 전체 통과 및 실배포 API 확인 |
+| **6. 수정 전후 (375px 모바일·포커스)** | **수정 전**: `AdminDashboard` 700px 표 가로 넘침, `planet-v3` `:focus-visible` 부재·하단 1000px 공백<br>**수정 후**: 375px 폭에서 `Tab` 이동 및 스크롤 점검 | 가로 넘침 0, 선명한 포커스 링, 카드 높이에 맞춘 여백 제거 | 375px에서 모바일 카드 뷰(`md:hidden`) 전환으로 가로 넘침 0, 3px 붉은 포커스 링 표시, 하단 공백 제거 | 통과 | `AdminDashboard.tsx`, `planet-v3.html`, `PlanetV3Rsvp.tsx` 수정 후 빌드 및 화면 확인 |
 
 ---
 
