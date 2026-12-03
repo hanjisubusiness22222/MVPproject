@@ -51,7 +51,7 @@ export const SchoolChatbotModal: React.FC<SchoolChatbotModalProps> = ({ isOpen, 
       id: 'welcome',
       role: 'assistant',
       content:
-        '반갑습니다, 학우님! 🎒 2026 플래닛 독서학교 연말모임 「플래닛의 새학기 & 수학여행」 AI 교무실 상담 조교입니다.\n\n행사 일정, 장소, 드레스코드, 선물할 책, 모바일 학생증 발급 등 궁금한 점이 있으시다면 아래 추천 질문을 누르시거나 자유롭게 질문해 주세요!',
+        '반갑습니다, 학우님! 🎒 2026 플래닛 독서학교 연말모임 「플래닛의 새학기 & 수학여행」 AI 챗봇입니다.\n\n행사 일정, 장소, 드레스코드, 선물할 책, 모바일 학생증 발급 등 궁금한 점이 있으시다면 아래 추천 질문을 누르시거나 자유롭게 질문해 주세요!',
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }
   ]);
@@ -171,7 +171,7 @@ export const SchoolChatbotModal: React.FC<SchoolChatbotModalProps> = ({ isOpen, 
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="플래닛 독서학교 교무실 챗봇 상담소"
+      aria-label="AI 챗봇"
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs animate-fadeIn"
     >
       {/* 바깥 배경 클릭 시 닫기 */}
@@ -180,7 +180,7 @@ export const SchoolChatbotModal: React.FC<SchoolChatbotModalProps> = ({ isOpen, 
       {/* 모달 본체 */}
       <div className="relative w-full sm:max-w-md h-[90vh] sm:h-[620px] max-h-[92vh] bg-[#faf8f4] border border-[#d8d0c1] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden text-[#1f1b18] font-sans">
         
-        {/* 상단 헤더: 레트로 교무실 테마 */}
+        {/* 상단 헤더 */}
         <header className="px-4 py-3.5 bg-[#1c2820] text-[#f7f5ed] border-b border-[#2d4233] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-white/10 text-[#e6cf95] flex items-center justify-center">
@@ -188,10 +188,7 @@ export const SchoolChatbotModal: React.FC<SchoolChatbotModalProps> = ({ isOpen, 
             </div>
             <div>
               <h2 className="text-sm font-bold font-serif flex items-center gap-1.5">
-                <span>플래닛 교무실 상담소</span>
-                <span className="text-[10px] bg-[#9e242b] text-white px-1.5 py-0.5 rounded-md font-sans font-medium">
-                  AI 조교
-                </span>
+                <span>AI 챗봇</span>
               </h2>
               <p className="text-[11px] text-[#b8c4bc]">
                 2026 연말모임 「새학기 & 수학여행」 실시간 안내
